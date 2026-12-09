@@ -59,11 +59,47 @@ export function useRig(name: string): Rig | null {
 
 export type Overlay = (partName: string) => React.ReactNode;
 
+// Generic JSON loader (hands.json etc.), cached, frames wait for it.
+const jcache: Record<string, unknown> = {};
+export function useJson<T>(path: string): T | null {
+  const [v, setV] = React.useState<T | null>((jcache[path] as T) ?? null);
+  const [handle] = React.useState(() => (jcache[path] ? null : delayRender(`json ${path}`)));
+  React.useEffect(() => {
+    if (jcache[path]) return;
+    fetch(staticFile(path)).then((r) => r.json()).then((j: T) => { jcache[path] = j; setV(j); if (handle !== null) continueRender(handle); });
+  }, [path, handle]);
+  return v;
+}
+
+// Swappable hand shapes: an image placed on a bone, wrist at the joint, fingers along the bone.
+export type HandImg = {file: string; w: number; h: number; anchor: [number, number]; fwd: number; len: number};
+export type HandSwap = {img: HandImg; scale: number; flip: boolean; opacity?: number}[];
+
+function boneAngle(p: Part) { return (Math.atan2(p.tip[1] - p.joint[1], p.tip[0] - p.joint[0]) * 180) / Math.PI; }
+
+function HandLayer({part, swaps}: {part: Part; swaps: HandSwap}) {
+  return (
+    <>
+      {swaps.map((sw, i) => {
+        const fwd = sw.flip ? 180 - sw.img.fwd : sw.img.fwd;
+        const rot = boneAngle(part) - fwd;
+        return (
+          <Img key={sw.img.file + i} src={staticFile(sw.img.file)} style={{
+            position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', opacity: sw.opacity ?? 1,
+            transform: `translate(${part.joint[0]}px, ${part.joint[1]}px) rotate(${rot}deg) scale(${sw.flip ? -sw.scale : sw.scale}, ${sw.scale}) translate(${-sw.img.anchor[0]}px, ${-sw.img.anchor[1]}px)`,
+          }} />
+        );
+      })}
+    </>
+  );
+}
+
 export const Puppet: React.FC<{
   rig: Rig; pose: PoseState;
   variant?: Record<string, {file: string; amount: number}>;   // e.g. head -> mouth_open, 0..1
   overlay?: Overlay;                                          // drawn inside a part's space (eyelids, screen face)
-}> = ({rig, pose, variant, overlay}) => {
+  hands?: Record<string, HandSwap>;                           // part -> replacement hand images
+}> = ({rig, pose, variant, overlay, hands}) => {
   const mats = worldMatrices(rig, pose);
   const names = Object.keys(rig.parts).sort((a, b) => rig.parts[a].z - rig.parts[b].z);
   return (
@@ -74,7 +110,9 @@ export const Puppet: React.FC<{
         const v = variant?.[n];
         return (
           <div key={n} style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `matrix(${m.join(',')})`}}>
-            <Img src={staticFile(p.files.base)} style={{position: 'absolute', left: p.box[0], top: p.box[1], display: 'block'}} />
+            {hands?.[n]?.length ? <HandLayer part={p} swaps={hands[n]} /> : (
+              <Img src={staticFile(p.files.base)} style={{position: 'absolute', left: p.box[0], top: p.box[1], display: 'block'}} />
+            )}
             {v ? (
               <Img src={staticFile(v.file)} style={{position: 'absolute', left: p.box[0], top: p.box[1], display: 'block', opacity: v.amount}} />
             ) : null}

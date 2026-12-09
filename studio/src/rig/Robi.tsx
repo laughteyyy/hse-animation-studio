@@ -1,6 +1,7 @@
 import React from 'react';
 import {staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Puppet, useRig, type PoseState} from './Puppet';
+import {Puppet, useJson, useRig, type HandImg, type PoseState} from './Puppet';
+import {handSwaps, type HandKey} from './hands';
 import {addPose, beat, blink, mouthValue, noise, posedAngles, talkAmount, type Key, type PoseLib, type Speech} from './motion';
 
 export const ROBI_POSES: PoseLib = {
@@ -20,10 +21,20 @@ export type RobiPerf = {
   look?: {t: number; x: number; y: number}[];   // eye glance, -1..1
   wave?: [number, number][];
   blinkAt?: number[];
+  hands?: HandKey[];   // open, fist, point_up, thumbs, wave, peace, present
+  // screen modes: the face screen turns into a little display (stats, charts, signs)
+  screen?: ScreenKey[];
   seed?: number;
 };
 
-const PARENTS: Record<string, string | null> = {body: null, head: 'body', arm_l: 'body', arm_r: 'body', jet: 'body'};
+export type ScreenKey =
+  | {t: number; mode: 'face'}
+  | {t: number; mode: 'count'; to: number; from?: number; suffix?: string; label?: string; dur?: number}
+  | {t: number; mode: 'bars'; values: number[]; label?: string; highlight?: number}
+  | {t: number; mode: 'warn'; label?: string}
+  | {t: number; mode: 'check'; label?: string};
+
+const PARENTS: Record<string, string | null> = {body: null, head: 'body', arm_l: 'body', arm_r: 'body', hand_l: 'arm_l', hand_r: 'arm_r', jet: 'body'};
 
 const at = <T,>(keys: {t: number}[], t: number) => { let k = keys[0]; for (const x of keys) if (t >= x.t) k = x; return k as T; };
 
@@ -44,6 +55,7 @@ function EyeShape({e, color, w}: {e: Eyes; color: string; w: number}) {
 
 export const Robi: React.FC<{perf: RobiPerf; height?: number}> = ({perf, height = 480}) => {
   const rig = useRig('robi');
+  const handLib = useJson<Record<string, HandImg>>('rig/hands/hands.json');
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (!rig) return null;
@@ -85,6 +97,45 @@ export const Robi: React.FC<{perf: RobiPerf; height?: number}> = ({perf, height 
   const glow = `drop-shadow(0 0 ${sw * 0.025}px ${col}) drop-shadow(0 0 ${sw * 0.07}px rgba(${c[0]},${c[1]},${c[2]},0.7))`;
   const scale = height / rig.size[1];
 
+  const scrKey = (perf.screen?.length ? at<ScreenKey>(perf.screen, t) : {t: 0, mode: 'face'}) as ScreenKey;
+  const sinceScr = t - scrKey.t;
+  // glitch wipe for 0.18 s whenever the screen changes
+  const glitch = sinceScr < 0.18 ? 1 - sinceScr / 0.18 : 0;
+  const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const label = (txt?: string) => txt ? (
+    <text x={sw / 2} y={sh * 0.9} textAnchor="middle" fill={col} style={{fontFamily: 'Nunito', fontWeight: 900, fontSize: sh * 0.13, letterSpacing: 1}}>{txt.toUpperCase()}</text>
+  ) : null;
+  let display: React.ReactNode = null;
+  if (scrKey.mode === 'count') {
+    const k = ease(sinceScr / (scrKey.dur ?? 0.9));
+    const v = Math.round((scrKey.from ?? 0) + (scrKey.to - (scrKey.from ?? 0)) * k);
+    display = (<g>
+      <text x={sw / 2} y={sh * (scrKey.label ? 0.6 : 0.68)} textAnchor="middle" fill={col} style={{fontFamily: 'Anton', fontSize: sh * 0.5}}>{v}{scrKey.suffix ?? ''}</text>
+      {label(scrKey.label)}
+    </g>);
+  } else if (scrKey.mode === 'bars') {
+    const n = scrKey.values.length, max = Math.max(...scrKey.values), bw = (sw * 0.7) / n;
+    display = (<g>
+      {scrKey.values.map((v, i) => {
+        const k = ease((sinceScr - i * 0.08) / 0.5);
+        const h = (sh * 0.5 * v) / max * k;
+        return <rect key={i} x={sw * 0.15 + i * bw + bw * 0.15} y={sh * 0.7 - h} width={bw * 0.7} height={h} rx={bw * 0.12}
+          fill={col} opacity={scrKey.highlight === undefined || scrKey.highlight === i ? 1 : 0.45} />;
+      })}
+      {label(scrKey.label)}
+    </g>);
+  } else if (scrKey.mode === 'warn' || scrKey.mode === 'check') {
+    const k = ease(sinceScr / 0.3), pulse = 1 + Math.sin(sinceScr * 10) * 0.04;
+    const c2 = scrKey.mode === 'warn' ? '#FFC531' : col;
+    display = (<g transform={`translate(${sw / 2}, ${sh * 0.45}) scale(${k * pulse})`}>
+      {scrKey.mode === 'warn'
+        ? <g><path d={`M 0 ${-sh * 0.3} L ${sh * 0.3} ${sh * 0.22} L ${-sh * 0.3} ${sh * 0.22} Z`} fill="none" stroke={c2} strokeWidth={sh * 0.06} strokeLinejoin="round" />
+            <rect x={-sh * 0.025} y={-sh * 0.12} width={sh * 0.05} height={sh * 0.18} rx={sh * 0.02} fill={c2} /><circle cy={sh * 0.12} r={sh * 0.03} fill={c2} /></g>
+        : <path d={`M ${-sh * 0.22} 0 L ${-sh * 0.06} ${sh * 0.16} L ${sh * 0.26} ${-sh * 0.2}`} fill="none" stroke={c2} strokeWidth={sh * 0.08} strokeLinecap="round" strokeLinejoin="round" />}
+    </g>);
+    display = <g>{display}{label(scrKey.label)}</g>;
+  }
+
   const face = (
     <div style={{position: 'absolute', left: ex0, top: ey0, width: sw, height: sh,
       WebkitMaskImage: `url(${staticFile('rig/robi/screen_mask.png')})`, WebkitMaskSize: '100% 100%',
@@ -93,14 +144,16 @@ export const Robi: React.FC<{perf: RobiPerf; height?: number}> = ({perf, height 
       {/* glass reflection */}
       <div style={{position: 'absolute', left: '8%', top: '6%', width: '38%', height: '22%', borderRadius: '50%',
         background: 'linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0))', transform: 'rotate(-8deg)'}} />
-      <svg width={sw} height={sh} style={{position: 'absolute', left: 0, top: 0, filter: glow, overflow: 'visible'}}>
-        {[0.29, 0.71].map((fx, i) => (
+      <svg width={sw} height={sh} style={{position: 'absolute', left: 0, top: 0, filter: glow, overflow: 'visible',
+        transform: glitch ? `translateX(${Math.sin(t * 90) * glitch * sw * 0.04}px)` : undefined, opacity: 1 - glitch * 0.35}}>
+        {scrKey.mode !== 'face' ? display : null}
+        {scrKey.mode === 'face' && [0.29, 0.71].map((fx, i) => (
           <g key={i} transform={`translate(${sw * fx + look.x * sw * 0.05}, ${sh * 0.47 + look.y * sh * 0.06}) scale(${pop}, ${pop * Math.max(0.12, 1 - bl)})`}>
             <EyeShape e={eyeKey.e} color={col} w={sw * 0.3} />
           </g>
         ))}
         {/* mouth: a small smile that opens into a rounded shape with the voice */}
-        <g transform={`translate(${sw * 0.5 + look.x * sw * 0.03}, ${sh * 0.8})`}>
+        <g opacity={scrKey.mode === 'face' ? 1 : 0} transform={`translate(${sw * 0.5 + look.x * sw * 0.03}, ${sh * 0.8})`}>
           {m > 0.05 ? (
             <path d={`M ${-sw * 0.075} 0 Q 0 ${sh * (0.03 + 0.17 * m)} ${sw * 0.075} 0 Z`} fill={col} />
           ) : (
@@ -109,6 +162,7 @@ export const Robi: React.FC<{perf: RobiPerf; height?: number}> = ({perf, height 
           )}
         </g>
       </svg>
+      {glitch > 0 ? <div style={{position: 'absolute', left: 0, right: 0, top: `${(1 - glitch) * 100}%`, height: '14%', background: `rgba(${c[0]},${c[1]},${c[2]},0.35)`}} /> : null}
       {/* faint scanlines */}
       <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px)'}} />
     </div>
@@ -119,7 +173,8 @@ export const Robi: React.FC<{perf: RobiPerf; height?: number}> = ({perf, height 
       {/* jet glow pool */}
       <div style={{position: 'absolute', left: rig.size[0] / 2 - 90, top: rig.size[1] - 40 + bob, width: 180, height: 60, borderRadius: '50%',
         background: `radial-gradient(closest-side, rgba(${c[0]},${c[1]},${c[2]},${0.45 * flick}), rgba(${c[0]},${c[1]},${c[2]},0))`, filter: 'blur(4px)'}} />
-      <Puppet rig={rig} pose={pose} overlay={(n) => (n === 'head' ? face : null)} />
+      <Puppet rig={rig} pose={pose} overlay={(n) => (n === 'head' ? face : null)}
+        hands={handSwaps(perf.hands, t, handLib, 'robi_hand_', 0.2, {l: 'hand_l', r: 'hand_r'})} />
     </div>
   );
 };

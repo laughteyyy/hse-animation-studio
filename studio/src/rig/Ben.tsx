@@ -1,6 +1,7 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {Puppet, useRig, type PoseState} from './Puppet';
+import {Puppet, useJson, useRig, type HandImg, type PoseState} from './Puppet';
+import {handSwaps, type HandKey} from './hands';
 import {addPose, beat, blink, mouthValue, noise, posedAngles, talkAmount, type Key, type PoseLib, type Speech} from './motion';
 
 // Ben's pose library: degrees relative to the drawn base pose (arms open, "explaining").
@@ -23,6 +24,7 @@ export type BenPerf = {
   headTurn?: {t: number; r: number}[];   // extra head tilt over time (look at R.O.B.I. etc.)
   wave?: [number, number][];             // waving windows (screen-right forearm oscillates)
   blinkAt?: number[];
+  hands?: HandKey[];                     // hand shapes over time: relaxed, fist, point_up, point_cam, thumbs, stop, palm_up, two, three, ok, grip, wave
   seed?: number;
 };
 
@@ -45,6 +47,7 @@ const lerpKeys = (keys: {t: number; r: number}[] | undefined, t: number) => {
 
 export const Ben: React.FC<{perf: BenPerf; height?: number}> = ({perf, height = 1000}) => {
   const rig = useRig('ben');
+  const handLib = useJson<Record<string, HandImg>>('rig/hands/hands.json');
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (!rig) return null;
@@ -88,6 +91,7 @@ export const Ben: React.FC<{perf: BenPerf; height?: number}> = ({perf, height = 
       <Puppet
         rig={rig}
         pose={pose}
+        hands={handSwaps(perf.hands, t, handLib, 'ben_hand_', 0.33, {l: 'hand_l', r: 'hand_r'})}
         variant={{head: {file: rig.parts.head.files.mouth_open, amount: Math.min(1, m * 1.4)}}}
         overlay={(n) =>
           n === 'head' && bl > 0.02

@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '@fontsource/nunito/800.css';
 import '@fontsource/nunito/900.css';
+import '@fontsource/anton/400.css';
 import {Ben, type BenPerf} from './rig/Ben';
 import {Robi, type RobiPerf} from './rig/Robi';
 import {Captions} from './components/Captions';
@@ -26,6 +27,7 @@ const BEN: BenPerf = {
   wave: [[0.55, 1.35]],
   headTurn: [{t: 0, r: 0}, {t: 2.3, r: 0}, {t: 2.7, r: 6}, {t: 4.3, r: 4}, {t: 4.8, r: 0}],
   blinkAt: [1.8, 4.1],
+  hands: [{t: 0, l: 'relaxed', r: 'relaxed'}, {t: 0.35, r: 'wave'}, {t: 1.4, l: 'palm_up', r: 'palm_up'}, {t: 2.4, l: 'relaxed', r: 'relaxed'}, {t: 3.75, l: 'palm_up', r: 'palm_up'}],
 };
 const ROBI: RobiPerf = {
   keys: [{t: 0, pose: 'idle'}, {t: 2.45, pose: 'cheer', dur: 0.4}, {t: 3.4, pose: 'present', dur: 0.5}],
@@ -33,6 +35,8 @@ const ROBI: RobiPerf = {
   eyes: [{t: 0, e: 'happy'}, {t: 2.4, e: 'surprised'}, {t: 3.35, e: 'star'}, {t: 4.3, e: 'happy'}],
   look: [{t: 0, x: -1, y: 0.2}, {t: 2.3, x: -0.4, y: 0}, {t: 3.3, x: 0, y: 0}],
   blinkAt: [1.1],
+  screen: [{t: 0, mode: 'face'}, {t: 3.95, mode: 'count', to: 120, label: 'demo', dur: 0.8}],
+  hands: [{t: 0, l: 'fist', r: 'present'}, {t: 2.45, l: 'fist', r: 'wave'}, {t: 3.45, l: 'open', r: 'thumbs'}],
 };
 
 export const RigTest: React.FC = () => {

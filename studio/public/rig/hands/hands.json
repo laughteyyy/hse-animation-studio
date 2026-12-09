@@ -1,0 +1,211 @@
+{
+ "ben_hand_fist": {
+  "file": "rig/hands/ben_hand_fist.png",
+  "w": 290,
+  "h": 377,
+  "anchor": [
+   125.15243902439025,
+   357.6948311444653
+  ],
+  "fwd": -90.0,
+  "len": 352.6948311444653
+ },
+ "ben_hand_grip": {
+  "file": "rig/hands/ben_hand_grip.png",
+  "w": 299,
+  "h": 420,
+  "anchor": [
+   136.36931576710583,
+   397.20577985550364
+  ],
+  "fwd": -90.0,
+  "len": 392.20577985550364
+ },
+ "ben_hand_ok": {
+  "file": "rig/hands/ben_hand_ok.png",
+  "w": 318,
+  "h": 478,
+  "anchor": [
+   128.1063234471181,
+   454.51265808617796
+  ],
+  "fwd": -90.0,
+  "len": 449.51265808617796
+ },
+ "ben_hand_palm_up": {
+  "file": "rig/hands/ben_hand_palm_up.png",
+  "w": 317,
+  "h": 422,
+  "anchor": [
+   149.5535065660799,
+   399.64430287789884
+  ],
+  "fwd": -90.0,
+  "len": 394.64430287789884
+ },
+ "ben_hand_point_cam": {
+  "file": "rig/hands/ben_hand_point_cam.png",
+  "w": 314,
+  "h": 332,
+  "anchor": [
+   144.59715204409738,
+   313.9765181442352
+  ],
+  "fwd": -90.0,
+  "len": 308.9765181442352
+ },
+ "ben_hand_point_up": {
+  "file": "rig/hands/ben_hand_point_up.png",
+  "w": 267,
+  "h": 476,
+  "anchor": [
+   149.69882118545576,
+   453.6389108417732
+  ],
+  "fwd": -90.0,
+  "len": 448.6389108417732
+ },
+ "ben_hand_relaxed": {
+  "file": "rig/hands/ben_hand_relaxed.png",
+  "w": 289,
+  "h": 458,
+  "anchor": [
+   114.06936632920885,
+   435.59997000374955
+  ],
+  "fwd": -90.0,
+  "len": 431.59997000374955
+ },
+ "ben_hand_stop": {
+  "file": "rig/hands/ben_hand_stop.png",
+  "w": 312,
+  "h": 485,
+  "anchor": [
+   111.70977417078335,
+   461.13648553281587
+  ],
+  "fwd": -90.0,
+  "len": 457.13648553281587
+ },
+ "ben_hand_three": {
+  "file": "rig/hands/ben_hand_three.png",
+  "w": 239,
+  "h": 485,
+  "anchor": [
+   119.74699924981245,
+   460.9871342835709
+  ],
+  "fwd": -90.0,
+  "len": 455.9871342835709
+ },
+ "ben_hand_thumbs": {
+  "file": "rig/hands/ben_hand_thumbs.png",
+  "w": 360,
+  "h": 395,
+  "anchor": [
+   17.75728890571753,
+   277.17190458159786
+  ],
+  "fwd": 0.0,
+  "len": 337.24271109428247
+ },
+ "ben_hand_two": {
+  "file": "rig/hands/ben_hand_two.png",
+  "w": 243,
+  "h": 484,
+  "anchor": [
+   121.95480631276901,
+   460.26637015781927
+  ],
+  "fwd": -90.0,
+  "len": 455.26637015781927
+ },
+ "ben_hand_wave": {
+  "file": "rig/hands/ben_hand_wave.png",
+  "w": 348,
+  "h": 483,
+  "anchor": [
+   148.95649147232857,
+   459.62766446223463
+  ],
+  "fwd": -90.0,
+  "len": 454.62766446223463
+ },
+ "robi_hand_fist": {
+  "file": "rig/hands/robi_hand_fist.png",
+  "w": 341,
+  "h": 475,
+  "anchor": [
+   178.82634730538922,
+   450.3972055888224
+  ],
+  "fwd": -90.0,
+  "len": 445.3972055888224
+ },
+ "robi_hand_open": {
+  "file": "rig/hands/robi_hand_open.png",
+  "w": 409,
+  "h": 636,
+  "anchor": [
+   241.63062077198566,
+   604.3720891364902
+  ],
+  "fwd": -90.0,
+  "len": 599.3720891364902
+ },
+ "robi_hand_peace": {
+  "file": "rig/hands/robi_hand_peace.png",
+  "w": 315,
+  "h": 636,
+  "anchor": [
+   154.01696933611194,
+   604.5961337699712
+  ],
+  "fwd": -90.0,
+  "len": 599.5961337699712
+ },
+ "robi_hand_point_up": {
+  "file": "rig/hands/robi_hand_point_up.png",
+  "w": 332,
+  "h": 627,
+  "anchor": [
+   165.6945,
+   596.1055
+  ],
+  "fwd": -90.0,
+  "len": 591.1055
+ },
+ "robi_hand_present": {
+  "file": "rig/hands/robi_hand_present.png",
+  "w": 455,
+  "h": 546,
+  "anchor": [
+   168.5154454559021,
+   517.9137919713476
+  ],
+  "fwd": -90.0,
+  "len": 512.9137919713476
+ },
+ "robi_hand_thumbs": {
+  "file": "rig/hands/robi_hand_thumbs.png",
+  "w": 386,
+  "h": 563,
+  "anchor": [
+   169.88888888888889,
+   534.4610979358806
+  ],
+  "fwd": -90.0,
+  "len": 529.4610979358806
+ },
+ "robi_hand_wave": {
+  "file": "rig/hands/robi_hand_wave.png",
+  "w": 462,
+  "h": 640,
+  "anchor": [
+   253.36252526224618,
+   608.6575690501396
+  ],
+  "fwd": -90.0,
+  "len": 604.6575690501396
+ }
+}
