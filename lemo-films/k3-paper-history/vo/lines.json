@@ -1,0 +1,81 @@
+[
+ {
+  "id": "v1",
+  "voice": "bm_lewis",
+  "speed": 0.95,
+  "text": "Every safety rule is a piece of paper. Somebody had to paste it down."
+ },
+ {
+  "id": "v2",
+  "voice": "bm_lewis",
+  "speed": 0.95,
+  "text": "Seventeen hundred. Italy. A doctor named Ramazzini asks his patients a brand new question.",
+  "asr": "1700. Italy, a doctor named Ramezini, asks his patients a brand new question."
+ },
+ {
+  "id": "v3",
+  "voice": "bm_lewis",
+  "speed": 0.95,
+  "text": "What is your job? Because the work itself can make you sick."
+ },
+ {
+  "id": "v4",
+  "voice": "bm_lewis",
+  "speed": 0.88,
+  "text": "Nineteen eleven. New York. A factory fire. The exit doors were locked.",
+  "asr": "1911. New York. A factory fire. The exit doors were locked."
+ },
+ {
+  "id": "v5",
+  "voice": "bm_lewis",
+  "speed": 0.86,
+  "text": "One hundred and forty-six workers died.",
+  "asr": "146 workers died."
+ },
+ {
+  "id": "v6",
+  "voice": "bm_lewis",
+  "speed": 0.9,
+  "text": "After that, New York rewrote its factory laws."
+ },
+ {
+  "id": "v7",
+  "voice": "bm_lewis",
+  "speed": 0.97,
+  "text": "Nineteen nineteen. Geneva. The world sets up the I L O.",
+  "asr": "1919. Geneva. The world sets up the ILO."
+ },
+ {
+  "id": "v8",
+  "voice": "bm_lewis",
+  "speed": 0.97,
+  "text": "Nineteen seventy. America passes its safety act, and Indonesia passes Law Number One.",
+  "asr": "1970. America passes its Safety Act and Indonesia passes Law No. 1."
+ },
+ {
+  "id": "v9",
+  "voice": "bm_lewis",
+  "speed": 0.97,
+  "text": "Nineteen seventy-four. Britain.",
+  "asr": "1974. Britain."
+ },
+ {
+  "id": "v10",
+  "voice": "bm_lewis",
+  "speed": 0.95,
+  "text": "Twenty eighteen. One standard for the whole world.",
+  "asr": "2018. One standard for the whole world."
+ },
+ {
+  "id": "v11",
+  "voice": "bm_lewis",
+  "speed": 0.9,
+  "text": "Three hundred years of paper."
+ },
+ {
+  "id": "v12",
+  "voice": "bm_lewis",
+  "speed": 0.92,
+  "text": "And the top layer? That's you."
+ }
+]

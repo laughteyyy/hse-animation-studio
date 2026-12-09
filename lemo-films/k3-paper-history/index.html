@@ -1,0 +1,641 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:FellSC;src:url(fonts/im-fell-english-sc-latin-400-normal.woff2)}
+@font-face{font-family:Fell;src:url(fonts/im-fell-english-latin-400-normal.woff2)}
+@font-face{font-family:Fell;font-style:italic;src:url(fonts/im-fell-english-latin-400-italic.woff2)}
+@font-face{font-family:OSTT;src:url(fonts/old-standard-tt-latin-400-normal.woff2)}
+@font-face{font-family:OSTT;font-weight:700;src:url(fonts/old-standard-tt-latin-700-normal.woff2)}
+@font-face{font-family:Lilita;src:url(fonts/lilita-one-latin-400-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import {clamp, lerp, seg, ss, eio, eo, back, hash, mulberry} from '/core/lib.js';
+
+const W = innerWidth || 1080, H = innerHeight || 1920;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const qs = new URLSearchParams(location.search);
+const FROM = +(qs.get('from') || 0);
+
+// ---------------- palette (style §3) ----------------
+const PAL = {paper:'#F1E8D2', ink:'#2B2219', sea:'#A6CCD3', land:'#D8C79A', land2:'#C9B784', red:'#C8463A',
+  brass:'#D9B158', caption:'#F5E9C4', table:'#7B6A57', orange:'#D9823B', blue:'#6E93D6', slate:'#5D6672'};
+
+// ---------------- timeline (one source of truth; mix.py reads EV) ----------------
+const VO = {v1:0.7, v2:6.3, v3:13.1, v4:18.6, v5:25.1, v6:29.0, v7:33.6, v8:38.9, v9:45.9, v10:49.0, v11:53.2, v12:56.4};
+const DUR = 64.0;
+window.DUR = DUR - FROM;
+
+// page layout: two columns of panels on a table, gutters 40
+const PW = 1000, PH = 1780, G = 40;
+const panel = (c, r) => ({x: G + c * (PW + G), y: G + r * (PH + G), w: PW, h: PH, cx: G + c * (PW + G) + PW / 2, cy: G + r * (PH + G) + PH / 2});
+const P = {hook: panel(0, 0), ny: panel(1, 0), gen: panel(0, 1), split: panel(1, 1), lon: panel(0, 2), iso: panel(1, 2), title: panel(0, 3)};
+const PAGE_W = G + 2 * (PW + G), PAGE_H = G + 4 * (PH + G);
+
+// camera keys: t, x, y (page point at screen centre), z (screen px per page px)
+const Z = W / PW * 1.0;
+const CAM = [
+  {t: 0.0, x: P.hook.cx - 40, y: P.hook.cy + 380, z: 2.35},
+  {t: 5.3, x: P.hook.cx - 10, y: P.hook.cy + 330, z: 2.6},
+  {t: 6.1, x: P.hook.cx, y: P.hook.cy, z: Z},
+  {t: 17.3, x: P.hook.cx, y: P.hook.cy - 30, z: Z * 1.07},
+  {t: 18.0, x: P.ny.cx, y: P.ny.cy, z: Z},
+  {t: 32.6, x: P.ny.cx, y: P.ny.cy - 60, z: Z * 1.16},
+  {t: 33.0, x: (P.ny.cx + P.gen.cx) / 2, y: (P.ny.cy + P.gen.cy) / 2, z: Z * 0.62},
+  {t: 33.5, x: P.gen.cx, y: P.gen.cy, z: Z},
+  {t: 38.3, x: P.gen.cx, y: P.gen.cy - 40, z: Z * 1.06},
+  {t: 38.9, x: P.split.cx, y: P.split.cy, z: Z},
+  {t: 45.2, x: P.split.cx, y: P.split.cy + 20, z: Z * 1.04},
+  {t: 45.7, x: P.lon.cx, y: P.lon.cy, z: Z},
+  {t: 48.5, x: P.lon.cx, y: P.lon.cy - 30, z: Z * 1.06},
+  {t: 49.0, x: P.iso.cx, y: P.iso.cy, z: Z},
+  {t: 52.6, x: P.iso.cx, y: P.iso.cy, z: Z * 1.03},
+  {t: 55.6, x: P.iso.cx, y: P.iso.cy - 60, z: Z * 1.22},
+  {t: 58.7, x: P.iso.cx, y: P.iso.cy - 80, z: Z * 1.26},
+  {t: 59.9, x: (P.lon.cx + P.iso.cx) / 2, y: P.lon.y + PH + G / 2, z: Z * 0.5},
+  {t: 61.2, x: P.title.cx, y: P.title.cy - 80, z: Z * 0.98},
+  {t: DUR, x: P.title.cx, y: P.title.cy - 80, z: Z * 1.02},
+];
+// transitions that are page moves (whip gets speed lines)
+const WHIPS = [[45.2, 45.7]];
+
+function camAt(t) {
+  let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1].t) i++;
+  const a = CAM[i], b = CAM[i + 1];
+  const k = eio(seg(t, a.t, b.t));
+  // zoom interpolates in log space so pull-backs feel even
+  return {x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), k))};
+}
+
+// ---------------- events (sound + shakes) ----------------
+const EV = [];
+const ev = (t, type, v = 1, extra = {}) => EV.push({t, type, v, ...extra});
+// hook: scissors
+[0.5, 1.3, 2.1, 2.9, 3.7].forEach((t) => ev(t, 'snip', 0.8));
+ev(4.6, 'tear', 0.7);
+// 1700
+ev(6.4, 'slap', 0.6, {what: 'tag1700'}); ev(7.0, 'float'); ev(9.9, 'slap', 1, {what: 'slip1700'}); ev(10.7, 'pin');
+[11.3, 11.9, 12.5].forEach((t) => ev(t, 'hop', 0.7));
+ev(14.9, 'cough', 1); ev(15.6, 'puff', 0.6);
+// 1911 (serious: no comic sounds)
+ev(17.2, 'hush'); ev(18.7, 'press', 0.35, {what: 'tag1911'}); ev(22.9, 'press', 0.4, {what: 'locked'}); ev(25.3, 'timpani', 1); ev(29.6, 'press', 0.9, {what: 'laws'});
+// 1919
+ev(32.9, 'whoosh', 0.6); ev(33.7, 'slap', 0.6, {what: 'tag1919'}); ev(36.0, 'slap', 1, {what: 'slipILO'}); ev(36.6, 'pin');
+// 1970
+ev(38.5, 'whoosh', 0.5); ev(39.0, 'slap', 0.6, {what: 'tag1970'}); ev(40.7, 'slap', 1, {what: 'slipUS'}); ev(43.9, 'slap', 1, {what: 'slipID'});
+ev(41.2, 'pin'); ev(44.4, 'pin');
+// 1974
+ev(45.25, 'whip', 1); ev(46.0, 'slap', 0.6, {what: 'tag1974'}); ev(46.6, 'slap', 1, {what: 'slipUK'}); ev(47.3, 'thumb', 0.8); ev(47.0, 'pin');
+// 2018
+ev(48.6, 'whoosh', 0.5); ev(49.1, 'slap', 0.6, {what: 'tag2018'}); ev(49.6, 'hush'); ev(50.4, 'thunk', 1.3, {what: 'iso'});
+// stack + ending
+ev(52.6, 'creak', 0.7); [55.7, 56.2, 56.7].forEach((t) => ev(t, 'hop', 0.8)); ev(57.0, 'land', 1);
+ev(58.8, 'whoosh', 0.4); ev(59.6, 'slap', 1.1, {what: 'title'}); ev(59.7, 'cadence');
+ev(0.0, 'music', 1);
+window.EV = EV.map((e) => ({...e, t: e.t - FROM})).filter((e) => e.t >= 0).sort((a, b) => a.t - b.t);
+window.VO = VO;
+
+// shake: decaying wobble after heavy paper
+const SHAKES = EV.filter((e) => ['slap', 'thunk', 'press', 'land'].includes(e.type)).map((e) => ({t: e.t, a: e.type === 'thunk' ? 26 : e.type === 'press' ? 5 * e.v : e.type === 'land' ? 10 : 12 * e.v}));
+function shake(t) {
+  let x = 0, y = 0;
+  for (const s of SHAKES) { const d = t - s.t; if (d < 0 || d > 0.35) continue; const a = s.a * (1 - d / 0.35) ** 2; x += Math.sin(d * 95) * a; y += Math.cos(d * 80) * a * 0.8; }
+  return {x, y};
+}
+
+// puppets and paper are animated on threes (8 pictures a second); camera stays smooth
+const STEP = 3 / 24;
+const tq = (t) => Math.floor(t / STEP) * STEP;
+
+// ---------------- assets ----------------
+const img = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const A = {};
+let MAP = null, WORDS = null;
+
+// ---------------- paper texture (procedural, seeded) ----------------
+const tex = document.createElement('canvas'); tex.width = 540; tex.height = 960;
+{
+  const c = tex.getContext('2d'); const id = c.createImageData(540, 960); const R = mulberry(11);
+  for (let y = 0; y < 960; y++) for (let x = 0; x < 540; x++) {
+    const m = 0.5 + 0.5 * Math.sin(x * 0.021 + Math.sin(y * 0.017) * 2) * Math.cos(y * 0.013 + x * 0.004);
+    const v = 205 + m * 30 + (R() - 0.5) * 34;
+    const i = (y * 540 + x) * 4; id.data[i] = v; id.data[i + 1] = v * 0.97; id.data[i + 2] = v * 0.9; id.data[i + 3] = 255;
+  }
+  c.putImageData(id, 0, 0);
+  c.strokeStyle = 'rgba(120,100,70,0.12)'; c.lineWidth = 0.6;
+  for (let k = 0; k < 900; k++) { const x = R() * 540, y = R() * 960, a = R() * 6.28, l = 4 + R() * 14; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+}
+
+// ---------------- text helpers ----------------
+// every number is set in lining figures (Old Standard TT), the rest in the given face
+function fillMixed(text, x, y, size, face, align = 'center', color = PAL.ink, weight = '') {
+  const parts = text.split(/(\d[\d.,/]*)/).filter(Boolean);
+  const fnt = (p) => /^\d/.test(p) ? `${weight || '700'} ${Math.round(size * 0.92)}px OSTT` : `${weight} ${size}px ${face}`;
+  let total = 0; for (const p of parts) { ctx.font = fnt(p); total += ctx.measureText(p).width; }
+  let cx = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+  ctx.fillStyle = color; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  for (const p of parts) { ctx.font = fnt(p); ctx.fillText(p, cx, y); cx += ctx.measureText(p).width; }
+  return total;
+}
+function measureMixed(text, size, face, weight = '') {
+  let total = 0; for (const p of text.split(/(\d[\d.,/]*)/).filter(Boolean)) { ctx.font = /^\d/.test(p) ? `700 ${Math.round(size * 0.92)}px OSTT` : `${weight} ${size}px ${face}`; total += ctx.measureText(p).width; }
+  return total;
+}
+
+// ---------------- the printed map ----------------
+function drawMap(view, rx, ry, rw, rh, dark = 0) {
+  const v = MAP.views[view], rings = MAP.regions[view];
+  const [lon0, lat0] = v.c; const cosl = Math.cos(lat0 * Math.PI / 180);
+  const k = (rw / 2) / (v.w * cosl) * cosl;  // px per degree of latitude
+  const px = (lon) => rx + rw / 2 + (lon - lon0) * cosl * k;
+  const py = (lat) => ry + rh / 2 - (lat - lat0) * k;
+  ctx.save(); ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+  const sea = dark ? mix(PAL.sea, '#46525c', dark) : PAL.sea;
+  ctx.fillStyle = sea; ctx.fillRect(rx, ry, rw, rh);
+  const path = new Path2D();
+  for (const r of rings) { path.moveTo(px(r[0][0]), py(r[0][1])); for (let i = 1; i < r.length; i++) path.lineTo(px(r[i][0]), py(r[i][1])); path.closePath(); }
+  // engraved coast ripples: ink rings stroked from wide to narrow, each cut back with sea colour
+  ctx.lineJoin = 'round';
+  for (let i = 6; i >= 1; i--) {
+    ctx.lineWidth = i * 9; ctx.strokeStyle = `rgba(43,34,25,${0.10 + 0.04 * (6 - i)})`; ctx.stroke(path);
+    ctx.lineWidth = i * 9 - 2.2; ctx.strokeStyle = sea; ctx.stroke(path);
+  }
+  // land: flat print with a lighter rim (inked thin at the edge)
+  const land = dark ? mix(PAL.land, '#6b6a66', dark) : PAL.land;
+  ctx.fillStyle = mix(land, '#fff', 0.25); ctx.fill(path);
+  ctx.save(); ctx.clip(path); ctx.lineWidth = 34; ctx.strokeStyle = land; ctx.globalAlpha = 1;
+  ctx.fillStyle = land; ctx.fill(path); ctx.lineWidth = 26; ctx.strokeStyle = mix(land, '#fff', 0.28); ctx.stroke(path); ctx.restore();
+  ctx.lineWidth = 2; ctx.strokeStyle = PAL.ink; ctx.stroke(path);
+  // dashed graticule
+  ctx.setLineDash([6, 8]); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(43,34,25,0.35)';
+  const step = v.w > 10 ? 5 : v.w > 4 ? 2 : 0.5;
+  for (let lo = Math.ceil((lon0 - v.w * 2) / step) * step; lo <= lon0 + v.w * 2; lo += step) { ctx.beginPath(); ctx.moveTo(px(lo), ry); ctx.lineTo(px(lo), ry + rh); ctx.stroke(); }
+  for (let la = Math.ceil((lat0 - v.w * 3) / step) * step; la <= lat0 + v.w * 3; la += step) { ctx.beginPath(); ctx.moveTo(rx, py(la)); ctx.lineTo(rx + rw, py(la)); ctx.stroke(); }
+  ctx.setLineDash([]);
+  ctx.restore();
+  return {px, py, k};
+}
+
+function compass(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = PAL.ink; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(0, 0, s, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, 6.283); ctx.stroke();
+  for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -s * 1.25); ctx.lineTo(s * 0.18, 0); ctx.lineTo(-s * 0.18, 0); ctx.closePath(); ctx.fill(); }
+  ctx.font = `${s * 0.55}px FellSC`; ctx.textAlign = 'center'; ctx.fillText('N', 0, -s * 1.4); ctx.restore();
+}
+function scaleBar(x, y, pxPerKm, km) {
+  const w = km * pxPerKm; ctx.save(); ctx.fillStyle = PAL.ink; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.5;
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? PAL.paper : PAL.ink; ctx.fillRect(x + i * w / 4, y, w / 4, 8); }
+  ctx.strokeRect(x, y, w, 8); fillMixed(`${km} km`, x + w / 2, y + 34, 24, 'FellSC'); ctx.restore();
+}
+
+function mix(a, b, k) {
+  const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const A_ = h(a), B_ = h(b); return '#' + A_.map((v, i) => Math.round(v + (B_[i] - v) * k).toString(16).padStart(2, '0')).join('');
+}
+
+// ---------------- paper pieces ----------------
+// a slip held in the air throws a big soft shadow; once slapped it keeps a thin paper edge shadow
+function slip(t, o) {
+  const {x, y, w, h, rot = 0, fill = PAL.caption, lines = [], appear, slap, press = false, band = null, size = 40} = o;
+  if (t < appear) return;
+  const air = 1 - seg(t, slap - STEP, slap);
+  const inAir = t < slap;
+  const lift = inAir ? (press ? 1 - 0.6 * seg(t, appear, slap) : 1) : 0;
+  const sc = 1 + 0.10 * lift;
+  const sh = inAir ? 30 + 12 * lift : 4;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  ctx.shadowColor = `rgba(20,12,4,${inAir ? 0.28 : 0.35})`; ctx.shadowBlur = inAir ? 22 : 3; ctx.shadowOffsetX = sh; ctx.shadowOffsetY = sh;
+  ctx.fillStyle = fill; roundRect(-w / 2, -h / 2, w, h, 6); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = PAL.paper; ctx.lineWidth = 6; roundRect(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 5); ctx.stroke();
+  ctx.setLineDash([10, 8]); ctx.strokeStyle = 'rgba(43,34,25,0.55)'; ctx.lineWidth = 2; roundRect(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 4); ctx.stroke(); ctx.setLineDash([]);
+  if (band) { ctx.fillStyle = band; ctx.fillRect(-w / 2 + 14, -h / 2 + 14, w - 28, 16); }
+  const lh = size * 1.22; let yy = -((lines.length - 1) * lh) / 2 + size * 0.35 + (band ? 8 : 0);
+  for (const L of lines) { fillMixed(L.text ?? L, 0, yy, L.size ?? size, L.face ?? 'FellSC', 'center', L.color ?? PAL.ink); yy += lh; }
+  ctx.restore();
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+function yearTag(t, panelRect, year, at, serious = false) {
+  if (t < at) return;
+  const x = panelRect.x + 46, y = panelRect.y + 44;
+  const k = t < at + STEP ? 0.5 : 1;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-0.025); ctx.scale(1 + 0.08 * (1 - k), 1 + 0.08 * (1 - k));
+  ctx.shadowColor = 'rgba(20,12,4,0.35)'; ctx.shadowBlur = 3; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = serious ? '#D8D2C4' : PAL.caption; ctx.fillRect(0, 0, 250, 118); ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.5; ctx.strokeRect(6, 6, 238, 106);
+  ctx.font = '700 84px OSTT'; ctx.fillStyle = PAL.ink; ctx.textAlign = 'center'; ctx.fillText(String(year), 125, 88);
+  ctx.fillRect(40, 98, 170, 2.5);
+  ctx.restore();
+}
+
+function pinAt(t, x, y, label, at, dark = 0) {
+  if (t < at) return;
+  const d = seg(t, at, at + STEP * 2);
+  const yy = y - 120 * (1 - d);
+  ctx.save();
+  ctx.fillStyle = 'rgba(20,12,4,0.3)'; ctx.beginPath(); ctx.ellipse(x + 6, y + 4, 10, 4, 0, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x, yy - 46); ctx.stroke();
+  ctx.fillStyle = dark ? '#8f3a33' : PAL.red; ctx.beginPath(); ctx.arc(x, yy - 52, 14, 0, 6.283); ctx.fill(); ctx.stroke();
+  ctx.font = '34px FellSC'; const tw = ctx.measureText(label).width;
+  ctx.fillStyle = PAL.paper; ctx.fillRect(x + 22, yy - 74, tw + 24, 44); ctx.strokeRect(x + 22, yy - 74, tw + 24, 44);
+  ctx.fillStyle = PAL.ink; ctx.textAlign = 'left'; ctx.fillText(label, x + 34, yy - 42);
+  ctx.restore();
+}
+
+// ---------------- puppets (FK, pinned parts, stepped) ----------------
+// pivots in part pixels (sheets keyed at 2x), read off parts/*_debug.jpg
+const BEN = {
+  torso: {img: 'ben_torso', piv: [297, 22], neck: [297, 22], shL: [118, 72], shR: [476, 72], hipL: [198, 500], hipR: [392, 500]},
+  head: {img: 'ben_head', piv: [297, 622]},
+  heads: {cough: {img: 'ben_1', piv: [292, 652]}, sad: {img: 'ben_2', piv: [292, 652]}, happy: {img: 'ben_5', piv: [285, 638]}},
+  armL: {img: 'ben_4', piv: [461, 76], rest: -46}, armR: {img: 'ben_3', piv: [67, 80], rest: 44},
+  legL: {img: 'ben_6', piv: [393, 88], rest: -28}, legR: {img: 'ben_7', piv: [48, 88], rest: 28},
+};
+function part(name, piv, x, y, rot, s, flipX = false) {
+  const im = A[name]; if (!im) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot * Math.PI / 180); ctx.scale(flipX ? -s : s, s);
+  ctx.shadowColor = 'rgba(20,12,4,0.32)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 5 / s; ctx.shadowOffsetY = 7 / s;
+  ctx.drawImage(im, -piv[0], -piv[1]);
+  ctx.restore();
+}
+// rotate a torso-local point (relative to the torso pivot) into world space
+function tp(T, p, x, y, rot, s) {
+  const dx = (p[0] - T.piv[0]) * s, dy = (p[1] - T.piv[1]) * s, a = rot * Math.PI / 180;
+  return [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)];
+}
+function drawBen(o) {
+  const {x, y, s = 0.36, lean = 0, head = 'base', armL = 0, armR = 0, legL = 0, legR = 0, headRot = 0} = o;
+  const T = BEN.torso;
+  // x,y = the neck pin
+  const hl = tp(T, T.hipL, x, y, lean, s), hr = tp(T, T.hipR, x, y, lean, s);
+  part(BEN.legL.img, BEN.legL.piv, hl[0], hl[1], BEN.legL.rest + legL + lean, s);
+  part(BEN.legR.img, BEN.legR.piv, hr[0], hr[1], BEN.legR.rest + legR + lean, s);
+  part(T.img, T.piv, x, y, lean, s);
+  const hd = head === 'base' ? BEN.head : BEN.heads[head];
+  // head swap pops 1.08x for one picture (style §5): handled by caller via o.pop
+  part(hd.img, hd.piv, x, y + 6 * s, lean + headRot, s * (o.pop ? 1.08 : 1));
+  const sl = tp(T, T.shL, x, y, lean, s), sr = tp(T, T.shR, x, y, lean, s);
+  part(BEN.armL.img, BEN.armL.piv, sl[0], sl[1], BEN.armL.rest + armL + lean, s);
+  part(BEN.armR.img, BEN.armR.piv, sr[0], sr[1], BEN.armR.rest + armR + lean, s);
+}
+// Ben's feet sit about 1.06 x his torso+leg height under the neck pin
+const benNeckFromFeet = (s) => 1010 * s;
+
+const ROBI = {
+  body: {img: 'robi_2', piv: [215, 18], shL: [26, 92], shR: [404, 92], jet: [215, 420]},
+  head: {img: 'robi_1', piv: [393, 528]}, heads: {serious: {img: 'robi_5', piv: [339, 494]}, surprised: {img: 'robi_6', piv: [338, 494]}},
+  light: {img: 'robi_0', piv: [101, 118]},
+  armL: {img: 'robi_4', piv: [292, 42]}, armR: {img: 'robi_3', piv: [34, 92]},
+  jet: {img: 'robi_7', piv: [143, 24]},
+};
+function drawRobi(o, t) {
+  const {x, y, s = 0.3, head = 'base', armL = 0, armR = 0, tilt = 0} = o;
+  const B = ROBI.body;
+  const bob = Math.sin(tq(t) * 3.1) * 8;
+  const yy = y + bob;
+  const tpp = (p) => tp(B, p, x, yy, tilt, s);
+  const j = tpp(B.jet);
+  part(ROBI.jet.img, ROBI.jet.piv, j[0], j[1], tilt + Math.sin(tq(t) * 9) * 3, s * (1 + 0.06 * Math.sin(tq(t) * 13)));
+  const al = tpp(B.shL), ar = tpp(B.shR);
+  part(ROBI.armL.img, ROBI.armL.piv, al[0], al[1], tilt + armL, s);
+  part(B.img, B.piv, x, yy, tilt, s);
+  const hd = head === 'base' ? ROBI.head : ROBI.heads[head];
+  part(hd.img, hd.piv, x, yy + 8 * s, tilt, s);
+  part(ROBI.armR.img, ROBI.armR.piv, ar[0], ar[1], tilt + armR, s);
+}
+
+// a hop: legs swing, squat on landing (spring overshoot), on threes
+function hopY(t, starts, h = 60) {
+  for (const a of starts) { const d = t - a; if (d >= 0 && d < 0.5) return -Math.sin(Math.PI * d / 0.5) * h; }
+  return 0;
+}
+
+// ---------------- panels ----------------
+function panelFrame(p, dark = 0) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = dark ? mix(PAL.paper, '#555', dark * 0.6) : PAL.paper; ctx.fillRect(p.x, p.y, p.w, p.h);
+  ctx.restore();
+}
+function panelInk(p) { ctx.strokeStyle = PAL.ink; ctx.lineWidth = 6; ctx.strokeRect(p.x + 3, p.y + 3, p.w - 6, p.h - 6); }
+function clipPanel(p) { ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip(); }
+
+// P1: the hook (scissors) and 1700
+function drawHook(t) {
+  const p = P.hook; panelFrame(p);
+  ctx.save(); clipPanel(p);
+  const m = drawMap('italy', p.x, p.y, p.w, p.h);
+  compass(p.x + p.w - 110, p.y + 160, 46);
+  scaleBar(p.x + 60, p.y + p.h - 120, m.k / 111, 200);
+  const T = tq(t);
+  const modena = [m.px(10.93), m.py(44.65)];
+  // the sheet the first rule is cut from (lower part of the panel)
+  const sheetY = p.cy + 330;
+  if (t < 6.2) {
+    ctx.save(); ctx.fillStyle = PAL.caption; ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 6;
+    ctx.fillRect(p.cx - 330, sheetY - 140, 660, 280); ctx.restore();
+    ctx.setLineDash([12, 9]); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3; ctx.strokeRect(p.cx - 250, sheetY - 80, 500, 160); ctx.setLineDash([]);
+    // the cut follows the dashed line
+    const cut = clamp(T / 4.6);
+    const per = 2 * (500 + 160);
+    let L = cut * per; ctx.strokeStyle = PAL.red; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(p.cx - 250, sheetY - 80);
+    const pts = [[p.cx + 250, sheetY - 80], [p.cx + 250, sheetY + 80], [p.cx - 250, sheetY + 80], [p.cx - 250, sheetY - 80]];
+    let px0 = p.cx - 250, py0 = sheetY - 80, sx = px0, sy = py0;
+    for (const [qx, qy] of pts) { const d = Math.hypot(qx - px0, qy - py0); if (L >= d) { ctx.lineTo(qx, qy); L -= d; px0 = qx; py0 = qy; sx = qx; sy = qy; } else { const f = L / d; sx = px0 + (qx - px0) * f; sy = py0 + (qy - py0) * f; ctx.lineTo(sx, sy); L = 0; break; } }
+    ctx.stroke();
+    fillMixed('RULE No. 1', p.cx, sheetY + 14, 58, 'FellSC');
+    if (t < 4.9) scissors(sx, sy, T);
+  }
+  // the slip lands on Modena with the year
+  yearTag(t, p, 1700, 6.4);
+  slip(t, {x: modena[0] + 40, y: modena[1] + 260, w: 560, h: 200, rot: -0.05, appear: 6.1, slap: 9.9,
+    lines: ['RAMAZZINI', {text: '"What is your job?"', face: 'Fell', size: 40}], band: PAL.orange});
+  pinAt(t, modena[0], modena[1], 'MODENA', 10.7);
+  // R.O.B.I. floats in carrying the slip, then hovers
+  const rIn = seg(T, 6.6, 8.2);
+  if (t > 6.5) drawRobi({x: lerp(p.x + p.w + 200, p.x + p.w - 230, eo(rIn)), y: p.y + 560, s: 0.32, armR: t < 9.9 ? -40 : 10}, t);
+  // Ben hops in, then coughs work dust
+  if (t > 11.2) {
+    const bx = lerp(p.x - 200, p.x + 300, eo(seg(T, 11.25, 12.9)));
+    const feet = p.y + p.h - 230;
+    const hy = hopY(T, [11.3, 11.9, 12.5], 55);
+    const coughing = T >= 14.9 && T < 16.2, sad = T >= 16.2;
+    const s = 0.34;
+    drawBen({x: bx, y: feet - benNeckFromFeet(s) + hy, s, head: coughing ? 'cough' : sad ? 'sad' : 'base', pop: Math.abs(T - 14.9) < STEP || Math.abs(T - 16.2) < STEP,
+      lean: coughing ? 8 * Math.sin(T * 20) : 0, armL: coughing ? 40 : 0, armR: coughing ? -20 : 0, legL: hy ? 14 : 0, legR: hy ? -14 : 0});
+    if (T >= 15.6 && T < 17.4) dustCloud(bx + 120, feet - benNeckFromFeet(s) - 40, T - 15.6);
+  }
+  ctx.restore(); panelInk(p);
+}
+function scissors(x, y, T) {
+  const open = (Math.sin(T * 6.28 * 1.25) * 0.5 + 0.5) * 0.45;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-0.6);
+  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetX = 14; ctx.shadowOffsetY = 18;
+  for (const sgn of [1, -1]) {
+    ctx.save(); ctx.rotate(sgn * open);
+    ctx.fillStyle = '#B9BEC4'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(150, -10 * sgn); ctx.lineTo(150, 6 * sgn); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = PAL.red; ctx.beginPath(); ctx.ellipse(-80, 26 * sgn, 38, 24, 0, 0, 6.283); ctx.fill();
+    ctx.fillStyle = PAL.caption; ctx.beginPath(); ctx.ellipse(-80, 26 * sgn, 20, 11, 0, 0, 6.283); ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle = PAL.brass; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 6.283); ctx.fill();
+  ctx.restore();
+}
+function dustCloud(x, y, d) {
+  ctx.save(); ctx.globalAlpha = clamp(1.6 - d); ctx.fillStyle = '#E9E1CF'; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3;
+  const R = mulberry(5);
+  for (let i = 0; i < 5; i++) { const a = i * 1.3, r = 34 + R() * 20 + d * 30; ctx.beginPath(); ctx.arc(x + Math.cos(a) * 40 + d * 80, y + Math.sin(a) * 26 - d * 50, r, 0, 6.283); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+
+// P2: 1911, dark and quiet
+function drawNY(t) {
+  const p = P.ny; const dark = 0.55; panelFrame(p, dark);
+  ctx.save(); clipPanel(p);
+  const m = drawMap('newyork', p.x, p.y, p.w, p.h, dark);
+  ctx.fillStyle = 'rgba(10,14,24,0.30)'; ctx.fillRect(p.x, p.y, p.w, p.h);
+  const T = tq(t);
+  const ny = [m.px(-73.996), m.py(40.73)];
+  yearTag(t, p, 1911, 18.7, true);
+  pinAt(t, ny[0], ny[1], 'NEW YORK', 19.4, 1);
+  slip(t, {x: p.cx, y: p.cy - 250, w: 480, h: 200, rot: 0.03, appear: 21.4, slap: 22.9, press: true, fill: '#CFC7B6',
+    lines: ['EXIT', {text: 'locked', face: 'Fell', size: 42}]});
+  if (t >= 22.9) padlock(p.cx + 205, p.cy - 330);
+  slip(t, {x: p.cx, y: p.cy + 60, w: 560, h: 250, rot: -0.02, appear: 24.6, slap: 25.3, press: true, fill: '#CFC7B6',
+    lines: [{text: '146', face: 'FellSC', size: 120}, {text: 'workers lost their lives', face: 'Fell', size: 38}]});
+  // the laws are pressed down slowly by a faceless paper hand
+  slip(t, {x: p.cx, y: p.cy + 470, w: 620, h: 190, rot: 0.02, appear: 28.6, slap: 29.6, press: true, fill: '#E7DCC0', band: PAL.slate,
+    lines: ['NEW FACTORY LAWS']});
+  if (t > 28.6 && t < 31.0) paperHand(p.cx + 120, p.cy + 470 - 120 * (1 - seg(T, 28.6, 29.6)), seg(T, 30.2, 31.0));
+  ctx.restore(); panelInk(p);
+}
+function padlock(x, y) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(0.12); ctx.fillStyle = '#7B7368'; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, -18, 22, Math.PI, 0); ctx.stroke(); ctx.fillRect(-30, -18, 60, 48); ctx.strokeRect(-30, -18, 60, 48); ctx.restore();
+}
+function paperHand(x, y, leave) {
+  ctx.save(); ctx.translate(x + leave * 300, y - leave * 260); ctx.fillStyle = '#3A3F48'; ctx.strokeStyle = '#22262c'; ctx.lineWidth = 3;
+  ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 14; ctx.shadowOffsetX = 18; ctx.shadowOffsetY = 22;
+  roundRect(-90, -60, 180, 130, 40); ctx.fill();
+  for (let i = 0; i < 4; i++) { roundRect(-86 + i * 44, -150, 36, 110, 18); ctx.fill(); }
+  roundRect(70, -50, 80, 34, 17); ctx.fill(); ctx.fillRect(-60, 60, 120, 200);
+  ctx.restore();
+}
+
+// P3: 1919 Geneva
+function drawGen(t) {
+  const p = P.gen; panelFrame(p); ctx.save(); clipPanel(p);
+  const m = drawMap('geneva', p.x, p.y, p.w, p.h);
+  compass(p.x + p.w - 110, p.y + 170, 42); scaleBar(p.x + 60, p.y + p.h - 120, m.k / 111, 100);
+  const T = tq(t); const g = [m.px(6.14), m.py(46.2)];
+  yearTag(t, p, 1919, 33.7);
+  slip(t, {x: g[0], y: g[1] - 260, w: 520, h: 210, rot: 0.04, appear: 34.6, slap: 36.0, band: PAL.blue,
+    lines: ['I.L.O.', {text: 'rules that cross borders', face: 'Fell', size: 36}]});
+  pinAt(t, g[0], g[1], 'GENEVA', 36.6);
+  drawRobi({x: p.x + p.w - 240, y: p.y + 980, s: 0.3, armR: T > 35.4 && T < 36.4 ? -60 : 0, head: 'base'}, t);
+  const s = 0.32; drawBen({x: p.x + 260, y: p.y + p.h - 220 - benNeckFromFeet(s), s, head: T > 36.2 ? 'happy' : 'base', pop: Math.abs(T - 36.2) < STEP});
+  ctx.restore(); panelInk(p);
+}
+
+// P4: 1970, two places in one panel
+function drawSplit(t) {
+  const p = P.split; panelFrame(p); ctx.save(); clipPanel(p);
+  const top = {x: p.x, y: p.y, w: p.w, h: p.h / 2 - 10}, bot = {x: p.x, y: p.y + p.h / 2 + 10, w: p.w, h: p.h / 2 - 10};
+  const mu = drawMap('usa', top.x, top.y, top.w, top.h);
+  const mj = drawMap('java', bot.x, bot.y, bot.w, bot.h);
+  ctx.fillStyle = PAL.paper; ctx.fillRect(p.x, p.y + p.h / 2 - 10, p.w, 20);
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 5; ctx.strokeRect(top.x + 3, top.y + 3, top.w - 6, top.h - 6); ctx.strokeRect(bot.x + 3, bot.y + 3, bot.w - 6, bot.h - 6);
+  yearTag(t, p, 1970, 39.0);
+  const dc = [mu.px(-77.04), mu.py(38.9)], jk = [mj.px(106.85), mj.py(-6.2)];
+  slip(t, {x: dc[0] + 120, y: dc[1] + 190, w: 540, h: 190, rot: -0.04, appear: 39.8, slap: 40.7, band: PAL.blue, lines: ['OSH ACT', {text: 'United States', face: 'Fell', size: 34}]});
+  pinAt(t, dc[0], dc[1], 'WASHINGTON', 41.2);
+  slip(t, {x: jk[0] + 40, y: jk[1] - 210, w: 560, h: 190, rot: 0.04, appear: 42.9, slap: 43.9, band: PAL.red, lines: ['LAW No. 1/1970', {text: 'Indonesia, work safety', face: 'Fell', size: 34}]});
+  pinAt(t, jk[0], jk[1], 'JAKARTA', 44.4);
+  ctx.restore(); panelInk(p);
+}
+
+// P5: 1974 London
+function drawLon(t) {
+  const p = P.lon; panelFrame(p); ctx.save(); clipPanel(p);
+  const m = drawMap('london', p.x, p.y, p.w, p.h);
+  compass(p.x + p.w - 110, p.y + 170, 42); scaleBar(p.x + 60, p.y + p.h - 120, m.k / 111, 100);
+  const T = tq(t); const l = [m.px(-0.13), m.py(51.5)];
+  yearTag(t, p, 1974, 46.0);
+  slip(t, {x: l[0] - 40, y: l[1] - 270, w: 600, h: 210, rot: -0.03, appear: 45.6, slap: 46.6, band: PAL.slate, lines: ['HEALTH & SAFETY', {text: 'at Work Act', face: 'Fell', size: 40}]});
+  pinAt(t, l[0], l[1], 'LONDON', 47.0);
+  const s = 0.33; const up = seg(T, 47.3, 47.6);
+  drawBen({x: p.x + 280, y: p.y + p.h - 220 - benNeckFromFeet(s), s, head: T > 47.3 ? 'happy' : 'base', armR: -150 * up, pop: Math.abs(T - 47.3) < STEP});
+  ctx.restore(); panelInk(p);
+}
+
+// P6: 2018, the big top sheet, then the stack
+const LAYERS = [
+  {y: 1700, c: PAL.orange, n: 'RAMAZZINI'}, {y: 1911, c: '#8A8F98', n: 'FACTORY LAWS'}, {y: 1919, c: PAL.blue, n: 'I.L.O.'},
+  {y: 1970, c: '#B65A4C', n: 'OSH ACT · LAW No. 1'}, {y: 1974, c: PAL.slate, n: 'HEALTH & SAFETY ACT'}, {y: 2018, c: '#4E7FBF', n: 'ISO 45001'}];
+function drawIso(t) {
+  const p = P.iso; panelFrame(p); ctx.save(); clipPanel(p);
+  const T = tq(t);
+  const tilt = eio(seg(t, 52.6, 55.2));    // camera-smooth tilt of the tabletop
+  if (tilt < 1) {
+    ctx.save();
+    // the map becomes a tabletop: squash vertically around the lower third
+    const sy = 1 - 0.82 * tilt; ctx.translate(0, p.y + p.h * 0.62); ctx.scale(1, sy); ctx.translate(0, -(p.y + p.h * 0.62));
+    const m = drawMap('geneva', p.x, p.y, p.w, p.h);
+    yearTag(t, p, 2018, 49.1);
+    // the biggest sheet of the film covers the whole map
+    slip(t, {x: p.cx, y: p.cy, w: p.w - 120, h: p.h - 320, rot: -0.015, appear: 49.4, slap: 50.4, fill: '#DCE6F2', band: '#4E7FBF',
+      lines: [{text: 'ISO 45001', face: 'FellSC', size: 110}, {text: 'one standard for the whole world', face: 'Fell', size: 44}]});
+    ctx.restore();
+  }
+  if (tilt > 0) stack(p, t, tilt);
+  // Ben climbs on top of the stack; R.O.B.I. beside him
+  if (t > 55.4) {
+    const s = 0.3; const topY = p.y + p.h * 0.62 - 5 * 34 * tilt - 34 * 0.9 * tilt + 4;
+    const bx = lerp(p.x + 120, p.cx - 60, eo(seg(T, 55.7, 57.0)));
+    const hy = hopY(T, [55.7, 56.2, 56.7], 70);
+    drawBen({x: bx, y: topY - benNeckFromFeet(s) + hy, s, head: T > 57.0 ? 'happy' : 'base', pop: Math.abs(T - 57) < STEP, armL: T > 57 ? 120 : 0, armR: T > 57 ? -120 : 0, legL: hy ? 14 : 0, legR: hy ? -14 : 0});
+    drawRobi({x: p.x + p.w - 220, y: topY - 420, s: 0.28, head: 'base', armR: -30}, t);
+  }
+  ctx.restore(); panelInk(p);
+}
+function stack(p, t, k) {
+  const base = p.y + p.h * 0.62, th = 34 * k, w = p.w - 160;
+  LAYERS.forEach((L, i) => {
+    const d = seg(t, 52.8 + i * 0.25, 53.1 + i * 0.25);
+    if (d <= 0) return;
+    const y = base - i * th;
+    ctx.save(); ctx.globalAlpha = 1;
+    ctx.shadowColor = 'rgba(20,12,4,0.3)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 6;
+    // top face (seen at a low angle) and the paper edge
+    ctx.fillStyle = mix(L.c, '#ffffff', 0.25); ctx.beginPath(); ctx.moveTo(p.x + 80 + i * 6, y - th * 0.9); ctx.lineTo(p.x + 80 + w - i * 6, y - th * 0.9);
+    ctx.lineTo(p.x + 80 + w + 30, y); ctx.lineTo(p.x + 50, y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = L.c; ctx.fillRect(p.x + 50, y, w + 60, th * 0.9);
+    ctx.shadowColor = 'transparent'; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2; ctx.strokeRect(p.x + 50, y, w + 60, th * 0.9);
+    if (k > 0.7) { ctx.globalAlpha = seg(k, 0.7, 1); fillMixed(`${L.y}  ${L.n}`, p.cx, y + th * 0.72, 24, 'FellSC', 'center', '#fff'); }
+    ctx.restore();
+  });
+}
+
+// P7: title card
+function drawTitle(t) {
+  const p = P.title; panelFrame(p); ctx.save(); clipPanel(p);
+  ctx.fillStyle = mix(PAL.paper, PAL.table, 0.1); ctx.fillRect(p.x, p.y, p.w, p.h);
+  slip(t, {x: p.cx, y: p.cy - 80, w: 860, h: 900, rot: -0.02, appear: 58.9, slap: 59.6, fill: PAL.caption, band: PAL.orange, size: 96,
+    lines: ['EVERY RULE', 'IS A PIECE', 'OF PAPER', {text: ' ', size: 40}, {text: 'Think safe. Work smart.', face: 'Fell', size: 52}, {text: 'Go home with a big smile.', face: 'Fell', size: 52}, {text: 'A short history of workplace safety', face: 'Fell', size: 34, color: '#5a4a38'}]});
+  ctx.restore(); panelInk(p);
+}
+
+// ---------------- captions (comic caption boxes) ----------------
+let CUES = [];
+function buildCues() {
+  CUES = [];
+  const L = JSON.parse(document.getElementById('lines').textContent);
+  for (const l of L) {
+    const words = WORDS[l.id] || [];
+    const t0 = VO[l.id];
+    // split at sentence ends into cues of at most ~34 characters
+    let cur = [], start = null;
+    const flush = (end) => { if (!cur.length) return; CUES.push({t0: t0 + Math.max(0, start), t1: t0 + end + 0.35, text: cur.join(' ')}); cur = []; start = null; };
+    const disp = l.display.split(' ');
+    words.forEach((w, i) => {
+      const word = disp[i] ?? w[0];
+      if (start === null) start = w[1];
+      const next = [...cur, word].join(' ');
+      if (next.length > 42 && cur.length) { flush(w[1] - 0.05); start = w[1]; }
+      cur.push(word);
+      if (/[.?!,]$/.test(word) && i < words.length - 1 && cur.join(' ').length > 14 && (disp.slice(i + 1).join(' ').length > 10)) flush(w[2]);
+    });
+    flush(words.length ? words[words.length - 1][2] : 2);
+  }
+  // hold each cue at least max(1.8 s, its natural length) without overlapping the next
+  for (let i = 0; i < CUES.length; i++) {
+    const c = CUES[i], n = CUES[i + 1];
+    c.t1 = Math.max(c.t1, c.t0 + 1.8);
+    if (n) c.t1 = Math.min(c.t1, n.t0 - 0.02);
+  }
+  window.CUES = CUES;
+}
+function caption(t) {
+  const c = CUES.find((q) => t >= q.t0 && t < q.t1);
+  if (!c) return null;
+  const size = 44, padX = 34;
+  const tw = measureMixed(c.text, size, 'Fell');
+  const w = Math.min(W - 80, tw + padX * 2), h = 92, x = W / 2 - w / 2, y = H - 300;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 4; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = PAL.caption; ctx.fillRect(x, y, w, h); ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3.5; ctx.strokeRect(x, y, w, h);
+  fillMixed(c.text, W / 2, y + 60, size, 'Fell', 'center', PAL.ink, '');
+  ctx.restore();
+  return {id: 'cap' + c.t0.toFixed(2), text: c.text, x0: x, y0: y, x1: x + w, y1: y + h};
+}
+
+// ---------------- render ----------------
+function speedLines(k) {
+  ctx.save(); ctx.strokeStyle = 'rgba(43,34,25,0.55)'; ctx.lineWidth = 4; const R = mulberry(3);
+  for (let i = 0; i < 26; i++) { const y = R() * H, x = R() * W, l = 200 + R() * 500; ctx.globalAlpha = k * (0.4 + R() * 0.6); ctx.beginPath(); ctx.moveTo(x - l / 2, y - l * 0.35); ctx.lineTo(x + l / 2, y + l * 0.35); ctx.stroke(); }
+  ctx.restore();
+}
+let lastTexts = [];
+window.render = (tt) => {
+  const t = tt + FROM;
+  const cam = camAt(t); const sh = shake(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = PAL.table; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(cam.z, 0, 0, cam.z, W / 2 - cam.x * cam.z + sh.x, H / 2 - cam.y * cam.z + sh.y);
+  // table texture under the page
+  ctx.fillStyle = PAL.table; ctx.fillRect(-2000, -2000, PAGE_W + 4000, PAGE_H + 4000);
+  // only panels near the camera are drawn
+  const view = {x0: cam.x - W / 2 / cam.z - 50, x1: cam.x + W / 2 / cam.z + 50, y0: cam.y - H / 2 / cam.z - 50, y1: cam.y + H / 2 / cam.z + 50};
+  const vis = (p) => !(p.x > view.x1 || p.x + p.w < view.x0 || p.y > view.y1 || p.y + p.h < view.y0);
+  if (vis(P.hook)) drawHook(t);
+  if (vis(P.ny)) drawNY(t);
+  if (vis(P.gen)) drawGen(t);
+  if (vis(P.split)) drawSplit(t);
+  if (vis(P.lon)) drawLon(t);
+  if (vis(P.iso)) drawIso(t);
+  if (vis(P.title)) drawTitle(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (const [a, b] of WHIPS) if (t > a && t < b) speedLines(Math.sin(Math.PI * seg(t, a, b)));
+  // paper texture over everything
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.55; ctx.drawImage(tex, 0, 0, W, H); ctx.restore();
+  // vignette for the serious panel
+  const dk = Math.min(seg(t, 17.4, 18.4), 1 - seg(t, 32.4, 33.2));
+  if (dk > 0) { const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${0.45 * dk})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  const cap = caption(t);
+  lastTexts = cap ? [cap] : [];
+};
+window.TEXTS = (tt) => { window.render(tt); return lastTexts; };
+
+// ---------------- load ----------------
+(async () => {
+  const names = ['ben_torso', 'ben_head', 'ben_1', 'ben_2', 'ben_5', 'ben_3', 'ben_4', 'ben_6', 'ben_7', 'robi_0', 'robi_1', 'robi_2', 'robi_3', 'robi_4', 'robi_5', 'robi_6', 'robi_7'];
+  await Promise.all(names.map(async (n) => { A[n] = await img(`parts/${n}.png`); }));
+  MAP = await (await fetch('map.json')).json();
+  WORDS = await (await fetch('vo/words.json')).json();
+  await Promise.all(['44px Fell', '44px FellSC', '700 44px OSTT', '44px OSTT', 'italic 44px Fell'].map((f) => document.fonts.load(f)));
+  buildCues();
+  window.render(0);
+  window.READY = true;
+})();
+</script>
+<script type="application/json" id="lines">
+[
+ {"id":"v1","display":"Every safety rule is a piece of paper. Somebody had to paste it down."},
+ {"id":"v2","display":"1700. Italy. A doctor named Ramazzini asks his patients a brand new question."},
+ {"id":"v3","display":"What is your job? Because the work itself can make you sick."},
+ {"id":"v4","display":"1911. New York. A factory fire. The exit doors were locked."},
+ {"id":"v5","display":"146 workers died."},
+ {"id":"v6","display":"After that, New York rewrote its factory laws."},
+ {"id":"v7","display":"1919. Geneva. The world sets up the ILO."},
+ {"id":"v8","display":"1970. America passes its safety act, and Indonesia passes Law No. 1."},
+ {"id":"v9","display":"1974. Britain."},
+ {"id":"v10","display":"2018. One standard for the whole world."},
+ {"id":"v11","display":"300 years of paper."},
+ {"id":"v12","display":"And the top layer? That's you."}
+]
+</script>
+</body></html>

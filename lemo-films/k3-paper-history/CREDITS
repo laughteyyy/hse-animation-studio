@@ -1,0 +1,8 @@
+Every Rule Is a Piece of Paper — credits
+
+Puppet part sheets: generated with Higgsfield (Nano Banana 2.1) from the series' own character references (Ben, R.O.B.I.); keyed and cut with tools/extract.py.
+Narration: Kokoro-82M (kokoro-onnx), voice bm_lewis, Apache-2.0. Speech check: faster-whisper (MIT).
+Map: Natural Earth land 1:10m via world-atlas 2 (public domain), coastlines only, no borders drawn; regional views without disputed areas.
+Fonts (SIL Open Font License 1.1): IM FELL English and IM FELL English SC (Igino Marini), Old Standard TT (Alexey Kryukov), Lilita One (Juan Montoreano); via @fontsource.
+Score and foley: synthesised in mix.py (numpy/scipy), no samples.
+Style: Comic History Cartoon technique; story, panels, puppets and timeline are this film's own.
