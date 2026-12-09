@@ -118,7 +118,11 @@ def cut():
                         "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "26", "-row-mt", "1",
                         "-auto-alt-ref", "0", out], check=True)
         Image.fromarray(np.clip(frames[0][y0:y1, x0:x1], 0, 255).astype(np.uint8)).save(os.path.join(OUT, f"{seg['name']}.png"))
-        index[seg["name"]] = {"file": f"clips/{seg['name']}.webm", "poster": f"clips/{seg['name']}.png", "who": meta["who"],
+        # standing figure height in the first frame: lets the renderer show every clip at one body size
+        a0 = frames[0][..., 3] > 128
+        ys0 = np.where(a0.any(1))[0]
+        fig_h = float(target[1] - ys0.min()) if len(ys0) else float(y1 - y0)
+        index[seg["name"]] = {"fig_h": fig_h, "file": f"clips/{seg['name']}.webm", "poster": f"clips/{seg['name']}.png", "who": meta["who"],
                               "fps": fps, "frames": len(frames), "dur": len(frames) / fps, "size": [int(x1 - x0), int(y1 - y0)],
                               "anchor": [float(target[0] - x0), float(target[1] - y0)], "loop": bool(seg.get("loop")),
                               "tags": seg.get("tags", [])}

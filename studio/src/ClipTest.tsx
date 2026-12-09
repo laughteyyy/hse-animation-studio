@@ -17,10 +17,10 @@ export const ClipTest: React.FC = () => {
       {/* contact shadows */}
       <div style={{position: 'absolute', left: 140, top: 1670, width: 380, height: 60, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(20,14,8,0.5), rgba(20,14,8,0))'}} />
       <div style={{position: 'absolute', left: 640, top: 1180, width: 300, height: 60, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(70,230,255,0.3), rgba(70,230,255,0))'}} />
-      <ClipActor x={330} y={1700} height={980} track={[
-        {t: 0, clip: 'ben_idle'}, {t: 0.8, clip: 'ben_wave'}, {t: 3.8, clip: 'ben_idle'}, {t: 5.2, clip: 'ben_salute'}, {t: 7.9, clip: 'ben_idle'},
+      <ClipActor x={330} y={1700} height={940} track={[
+        {t: 0, clip: 'ben_idle'}, {t: 0.6, clip: 'ben_wave'}, {t: 3.6, clip: 'ben_talk'}, {t: 8.4, clip: 'ben_idle'},
       ]} />
-      <ClipActor x={790} y={960} height={430} track={[
+      <ClipActor x={790} y={960} height={180} track={[
         {t: 0, clip: 'robi_talk'}, {t: 4.6, clip: 'robi_spin'}, {t: 7.6, clip: 'robi_talk'},
       ]} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.3) 100%)'}} />

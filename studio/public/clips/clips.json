@@ -1,5 +1,6 @@
 {
  "ben_salute": {
+  "fig_h": 1138.0,
   "file": "clips/ben_salute.webm",
   "poster": "clips/ben_salute.png",
   "who": "ben",
@@ -22,6 +23,7 @@
   ]
  },
  "ben_wave": {
+  "fig_h": 1141.0,
   "file": "clips/ben_wave.webm",
   "poster": "clips/ben_wave.png",
   "who": "ben",
@@ -43,6 +45,7 @@
   ]
  },
  "ben_turn": {
+  "fig_h": 1145.0,
   "file": "clips/ben_turn.webm",
   "poster": "clips/ben_turn.png",
   "who": "ben",
@@ -63,6 +66,7 @@
   ]
  },
  "ben_idle": {
+  "fig_h": 1148.0,
   "file": "clips/ben_idle.webm",
   "poster": "clips/ben_idle.png",
   "who": "ben",
@@ -84,6 +88,7 @@
   ]
  },
  "ben_walk_side": {
+  "fig_h": 1141.0,
   "file": "clips/ben_walk_side.webm",
   "poster": "clips/ben_walk_side.png",
   "who": "ben",
@@ -106,6 +111,7 @@
   ]
  },
  "ben_crouch": {
+  "fig_h": 1138.0,
   "file": "clips/ben_crouch.webm",
   "poster": "clips/ben_crouch.png",
   "who": "ben",
@@ -127,6 +133,7 @@
   ]
  },
  "ben_to_back": {
+  "fig_h": 1142.0,
   "file": "clips/ben_to_back.webm",
   "poster": "clips/ben_to_back.png",
   "who": "ben",
@@ -147,6 +154,7 @@
   ]
  },
  "robi_talk": {
+  "fig_h": 317.344422688996,
   "file": "clips/robi_talk.webm",
   "poster": "clips/robi_talk.png",
   "who": "robi",
@@ -169,6 +177,7 @@
   ]
  },
  "robi_spin": {
+  "fig_h": 312.6119541336152,
   "file": "clips/robi_spin.webm",
   "poster": "clips/robi_spin.png",
   "who": "robi",
@@ -190,6 +199,7 @@
   ]
  },
  "robi_present": {
+  "fig_h": 307.03384698235504,
   "file": "clips/robi_present.webm",
   "poster": "clips/robi_present.png",
   "who": "robi",
@@ -207,6 +217,29 @@
   "loop": false,
   "tags": [
    "present"
+  ]
+ },
+ "ben_talk": {
+  "fig_h": 1074.0,
+  "file": "clips/ben_talk.webm",
+  "poster": "clips/ben_talk.png",
+  "who": "ben",
+  "fps": 24.0,
+  "frames": 91,
+  "dur": 3.7916666666666665,
+  "size": [
+   548,
+   1104
+  ],
+  "anchor": [
+   258.0747625894607,
+   1089.0
+  ],
+  "loop": true,
+  "tags": [
+   "talk",
+   "gesture",
+   "casual"
   ]
  }
 }

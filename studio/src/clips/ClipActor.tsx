@@ -7,7 +7,7 @@ import {useJson} from '../rig/Puppet';
 
 export type ClipInfo = {
   file: string; poster: string; who: string; fps: number; frames: number; dur: number;
-  size: [number, number]; anchor: [number, number]; loop: boolean; tags: string[];
+  size: [number, number]; anchor: [number, number]; loop: boolean; tags: string[]; fig_h?: number;
 };
 export type ClipItem = {t: number; clip: string; flip?: boolean; speed?: number};
 
@@ -21,8 +21,8 @@ export const ClipActor: React.FC<{
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   if (!lib) return null;
-  const ref = heightRef ?? lib[track[0].clip]?.size[1] ?? 1000;
-  const s = height / ref;
+  // every clip is scaled so the standing figure has the same height (clips come from different videos)
+  const scaleOf = (c: ClipInfo) => height / (heightRef ?? c.fig_h ?? c.size[1]);
   const t = frame / fps;
   return (
     <>
@@ -38,6 +38,7 @@ export const ClipActor: React.FC<{
         const fout = nextT !== undefined ? Math.min(1, Math.max(0, (nextT + XF - t) / XF)) : 1;
         const op = Math.max(0, fout);
         const clipFrames = Math.round(info.dur * fps);
+        const s = scaleOf(info);
         const video = (
           <OffthreadVideo src={staticFile(info.file)} transparent muted playbackRate={it.speed ?? 1}
             style={{width: info.size[0], height: info.size[1]}} />
