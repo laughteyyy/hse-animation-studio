@@ -177,7 +177,7 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 
 ## 10. Sprite processing notes
 
-- After cutting new sprites, run `python3 tools/clean_sprites.py <stem>` once on the fresh cut (for example `ben_hips`), then check the QC sheet (`--qc out.jpg`: navy background, removed pixels outlined in red). It removes studio white left between fingers, arms and body, legs, around the jet glow and on the rim, and stray label bits; it keeps the hard hat (locked zone), the HSE logo, the reflective tape, R.O.B.I.'s cream shell and black screen, and Ben's eyes and teeth. It also rebuilds Ben's `_open` sprite as the `_closed` sprite plus only the feathered mouth area, so his eyes, glasses, helmet and hands never jump while he talks. Running it twice shrinks the edge another pixel: if a sprite needs a re-run, restore the raw cut from git first.
+- After cutting new sprites, run `python3 tools/matte_sprites.py <stem> --from-files --qc out.jpg` (AI matting, ISNet via rembg; the default run re-mattes from the raw cuts kept in git). It separates the character from the studio white with soft edges (between fingers, arm and body, legs, glows), keeps coloured glows (jet, alarm, bulb, confetti), un-blends the white rim, and rebuilds Ben's `_open` sprite as the `_closed` sprite plus only the feathered mouth area. `tools/clean_sprites.py` is the older rule-based cleaner: do not use it on new sprites.
 - If the tool prints `mouth patch SKIPPED` (currently `ben_sad`), the mouth could not be found automatically: check that pair by eye.
 - Zoom QC: always look at raised hands (between the fingers), the gap between arm and body, between the legs, and the helmet top before accepting a sprite.
 
