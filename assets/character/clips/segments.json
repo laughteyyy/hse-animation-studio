@@ -114,5 +114,72 @@
    "gesture",
    "casual"
   ]
+ },
+ {
+  "name": "ben_talk_hype",
+  "clip": "clip1_ben_talk_hype",
+  "start": 0.0,
+  "end": 5.85,
+  "loop": true,
+  "tags": [
+   "talk",
+   "excited",
+   "gesture"
+  ]
+ },
+ {
+  "name": "ben_listen",
+  "clip": "clip2_ben_listen",
+  "start": 0.0,
+  "end": 5.85,
+  "loop": true,
+  "tags": [
+   "listen",
+   "nod"
+  ]
+ },
+ {
+  "name": "ben_point",
+  "clip": "clip3_ben_point",
+  "start": 0.0,
+  "end": 5.85,
+  "tags": [
+   "point",
+   "side",
+   "towards robi"
+  ]
+ },
+ {
+  "name": "ben_surprised",
+  "clip": "clip4_ben_surprised",
+  "start": 0.0,
+  "end": 5.85,
+  "tags": [
+   "surprised",
+   "shock"
+  ]
+ },
+ {
+  "name": "robi_listen",
+  "clip": "clip5_robi_listen",
+  "start": 0.0,
+  "end": 5.85,
+  "loop": true,
+  "tags": [
+   "listen",
+   "idle"
+  ]
+ },
+ {
+  "name": "robi_explain",
+  "clip": "clip6_robi_explain",
+  "start": 0.0,
+  "end": 5.85,
+  "tags": [
+   "explain",
+   "point",
+   "towards ben",
+   "talk"
+  ]
  }
 ]

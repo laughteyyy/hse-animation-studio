@@ -81,6 +81,14 @@ def cut():
         frames = []
         for f, a in zip(files, smooth):
             im = np.asarray(Image.open(f)).astype(np.float32)
+            if seg.get("largest_only", True):
+                # keep only the character: drop stray objects the generator put at the frame edge
+                solid = im[..., 3] > 40
+                lab, n = ndi.label(ndi.binary_dilation(solid, iterations=6))
+                if n > 1:
+                    sizes = ndi.sum(solid, lab, range(1, n + 1))
+                    keep = (lab == int(np.argmax(sizes)) + 1)
+                    im[..., 3] *= keep
             dx, dy = target - a
             if seg.get("lock_y") is False:
                 dy = 0
