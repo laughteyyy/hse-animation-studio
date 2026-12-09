@@ -1,12 +1,118 @@
 [
-  {"name": "ben_salute",   "clip": "clipA", "start": 0.0,   "end": 2.9,   "tags": ["salute", "greet", "relief"]},
-  {"name": "ben_wave",     "clip": "clipA", "start": 3.7,   "end": 6.8,   "tags": ["wave", "greet"]},
-  {"name": "ben_turn",     "clip": "clipA", "start": 8.0,   "end": 10.45, "tags": ["turn around"]},
-  {"name": "ben_idle",     "clip": "clipA", "start": 10.4,  "end": 12.5,  "loop": true, "tags": ["idle", "listen"]},
-  {"name": "ben_walk_side","clip": "clipA", "start": 13.25, "end": 16.3,  "loop": true, "lock_y": false, "tags": ["walk", "side view", "faces right"]},
-  {"name": "ben_crouch",   "clip": "clipA", "start": 17.0,  "end": 19.3,  "tags": ["crouch", "inspect"]},
-  {"name": "ben_to_back",  "clip": "clipA", "start": 19.5,  "end": 21.8,  "tags": ["turn to back"]},
-  {"name": "robi_talk",    "clip": "clipB", "start": 0.2,   "end": 3.55,  "loop": true, "tags": ["talk", "present", "idle"]},
-  {"name": "robi_spin",    "clip": "clipB", "start": 3.6,   "end": 6.7,   "tags": ["spin", "celebrate"]},
-  {"name": "robi_present", "clip": "clipB", "start": 6.6,   "end": 7.9,   "tags": ["present"]}
+ {
+  "name": "ben_salute",
+  "clip": "clipA",
+  "start": 0.0,
+  "end": 2.9,
+  "tags": [
+   "salute",
+   "greet",
+   "relief"
+  ]
+ },
+ {
+  "name": "ben_wave",
+  "clip": "clipA",
+  "start": 3.7,
+  "end": 6.8,
+  "tags": [
+   "wave",
+   "greet"
+  ]
+ },
+ {
+  "name": "ben_turn",
+  "clip": "clipA",
+  "start": 8.0,
+  "end": 10.45,
+  "tags": [
+   "turn around"
+  ]
+ },
+ {
+  "name": "ben_idle",
+  "clip": "clipA",
+  "start": 10.4,
+  "end": 12.5,
+  "loop": true,
+  "tags": [
+   "idle",
+   "listen"
+  ]
+ },
+ {
+  "name": "ben_walk_side",
+  "clip": "clipA",
+  "start": 13.25,
+  "end": 16.3,
+  "loop": true,
+  "lock_y": false,
+  "tags": [
+   "walk",
+   "side view",
+   "faces right"
+  ]
+ },
+ {
+  "name": "ben_crouch",
+  "clip": "clipA",
+  "start": 17.0,
+  "end": 19.3,
+  "tags": [
+   "crouch",
+   "inspect"
+  ]
+ },
+ {
+  "name": "ben_to_back",
+  "clip": "clipA",
+  "start": 19.5,
+  "end": 21.8,
+  "tags": [
+   "turn to back"
+  ]
+ },
+ {
+  "name": "robi_talk",
+  "clip": "clipB",
+  "start": 0.2,
+  "end": 3.55,
+  "loop": true,
+  "tags": [
+   "talk",
+   "present",
+   "idle"
+  ]
+ },
+ {
+  "name": "robi_spin",
+  "clip": "clipB",
+  "start": 3.6,
+  "end": 6.7,
+  "tags": [
+   "spin",
+   "celebrate"
+  ]
+ },
+ {
+  "name": "robi_present",
+  "clip": "clipB",
+  "start": 6.6,
+  "end": 7.9,
+  "tags": [
+   "present"
+  ]
+ },
+ {
+  "name": "ben_talk",
+  "clip": "clipC_ben_talk",
+  "start": 0.0,
+  "end": 5.85,
+  "loop": true,
+  "tags": [
+   "talk",
+   "gesture",
+   "casual"
+  ]
+ }
 ]
