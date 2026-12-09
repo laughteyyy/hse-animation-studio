@@ -4,12 +4,16 @@ import {Episode} from './Episode';
 import {RigTest} from './RigTest';
 import {DepthTest} from './DepthTest';
 import {ClipTest} from './ClipTest';
+import {JetTest} from './JetTest';
+import {StopTest} from './StopTest';
 import type {Episode as Ep} from './types';
 
 type Props = {episode: string; ep?: Ep};
 
 export const Root: React.FC = () => (
   <>
+  <Composition id="StopTest" component={StopTest} width={1080} height={1920} fps={24} durationInFrames={264} />
+  <Composition id="JetTest" component={JetTest} width={1080} height={1920} fps={30} durationInFrames={180} />
   <Composition id="ClipTest" component={ClipTest} width={1080} height={1920} fps={30} durationInFrames={540} />
   <Composition id="DepthTest" component={DepthTest} width={1080} height={1920} fps={60} durationInFrames={360} />
   <Composition id="RigTest" component={RigTest} width={1080} height={1920} fps={60} durationInFrames={300} />

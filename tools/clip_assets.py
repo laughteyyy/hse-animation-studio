@@ -71,8 +71,10 @@ def matte(src, who):
     print(f"{name}: matted {len(files)} frames at {fps} fps")
 
 
-def cut():
+def cut(only=None):
     segs = json.load(open(SEG))
+    if only:
+        segs = [x for x in segs if x["name"] in only]
     os.makedirs(OUT, exist_ok=True)
     index = json.load(open(os.path.join(OUT, "clips.json"))) if os.path.exists(os.path.join(OUT, "clips.json")) else {}
     for seg in segs:
@@ -131,19 +133,29 @@ def cut():
             crop = np.clip(im[y0:y1, x0:x1], 0, 255)
             Image.fromarray(crop.astype(np.uint8)).save(os.path.join(tmp, f"{k:05d}.png"))
             if meta["who"] == "robi":
-                # jet nozzle per frame: top of the cyan glow under the body (fallback: bottom of the body)
+                # jet nozzle per frame: the lowest cyan blob that sits below the body's centre
+                # (the face screen glows cyan too, so "any cyan" is not enough)
                 c = crop[..., :3]; al = crop[..., 3] > 80
                 cy_ = al & (c[..., 2] > c[..., 0] + 35) & (c[..., 1] > c[..., 0] + 20)
-                h_ = crop.shape[0]
-                cy_[: int(h_ * 0.45)] = False
-                ys_, xs_ = np.where(cy_)
-                if len(ys_) > 30:
-                    top = ys_ < ys_.min() + max(4, (ys_.max() - ys_.min()) * 0.15)
-                    jet.append([float(xs_[top].mean()), float(ys_.min()), float(xs_[top].max() - xs_[top].min() + 1)])
+                ys_a, xs_a = np.where(al)
+                mid = ys_a.mean() if len(ys_a) else crop.shape[0] / 2
+                lab_, n_ = ndi.label(ndi.binary_dilation(cy_, iterations=2))
+                best = None
+                for q in range(1, n_ + 1):
+                    m_ = (lab_ == q) & cy_
+                    if m_.sum() < 40:
+                        continue
+                    yq, xq = np.where(m_)
+                    if yq.mean() < mid:
+                        continue
+                    if best is None or yq.mean() > best[0]:
+                        best = (yq.mean(), yq, xq)
+                if best is not None:
+                    _, yq, xq = best
+                    top = yq < yq.min() + max(4, (yq.max() - yq.min()) * 0.15)
+                    jet.append([float(xq[top].mean()), float(yq.min()), float(xq[top].max() - xq[top].min() + 1)])
                 else:
-                    ys_, xs_ = np.where(al)
-                    low = ys_ > ys_.max() - 6
-                    jet.append([float(xs_[low].mean()), float(ys_.max()), 60.0])
+                    jet.append(jet[-1] if jet else [float(xs_a.mean()), float(ys_a.max()), 60.0])
         out = os.path.join(OUT, f"{seg['name']}.webm")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(tmp, "%05d.png"),
                         "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "26", "-row-mt", "1",
@@ -165,4 +177,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "matte":
         matte(sys.argv[2], sys.argv[3])
     else:
-        cut()
+        cut(sys.argv[2:])

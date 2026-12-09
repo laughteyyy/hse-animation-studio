@@ -6,7 +6,7 @@ import {noise} from '../rig/motion';
 export const JetFlame: React.FC<{x: number; y: number; w: number; t: number; intensity?: number; seed?: number}> = ({x, y, w, t, intensity = 1, seed = 3}) => {
   const fl = 1 + 0.16 * noise(t * 11, seed) + 0.06 * Math.sin(t * 52) + 0.04 * Math.sin(t * 31 + 1);
   const sway = noise(t * 3, seed + 7) * w * 0.06;
-  const L = w * 1.55 * fl * intensity;
+  const L = w * 2.4 * fl * intensity;
   const W = w * (1 - (fl - 1) * 0.35);
   const id = `jf${seed}`;
   // teardrop from the nozzle (0,0) down to the tip (sway, L)
@@ -34,7 +34,7 @@ export const JetFlame: React.FC<{x: number; y: number; w: number; t: number; int
       </defs>
       <ellipse cx={sway * 0.5} cy={L * 0.45} rx={W * 0.95} ry={L * 0.75} fill={`url(#${id}g)`} filter={`url(#${id}f)`} opacity={0.9 * intensity} />
       <path d={drop(W * 0.92, L)} fill={`url(#${id}b)`} opacity={0.95} filter={`url(#${id}f)`} />
-      <path d={drop(W * 0.5, L * 0.55)} fill="#ffffff" opacity={0.85} />
+      <path d={drop(W * 0.55, L * 0.62)} fill="#ffffff" opacity={0.9} />
       {sparks.map((s, i) => <circle key={i} cx={s.cx} cy={s.cy} r={Math.max(0.5, s.r)} fill="#bff8ff" opacity={s.o * intensity} />)}
     </svg>
   );
