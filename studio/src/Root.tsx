@@ -1,11 +1,14 @@
 import React from 'react';
 import {Composition, staticFile} from 'remotion';
 import {Episode} from './Episode';
+import {RigTest} from './RigTest';
 import type {Episode as Ep} from './types';
 
 type Props = {episode: string; ep?: Ep};
 
 export const Root: React.FC = () => (
+  <>
+  <Composition id="RigTest" component={RigTest} width={1080} height={1920} fps={60} durationInFrames={300} />
   <Composition
     id="Episode"
     component={({ep}: Props) => <Episode ep={ep!} />}
@@ -17,4 +20,5 @@ export const Root: React.FC = () => (
       return {durationInFrames: Math.ceil(ep.durationSec * 30), props: {...props, ep}};
     }}
   />
+  </>
 );

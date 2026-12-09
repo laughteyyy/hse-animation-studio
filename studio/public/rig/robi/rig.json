@@ -1,0 +1,125 @@
+{
+ "name": "robi",
+ "size": [
+  438,
+  478
+ ],
+ "parts": {
+  "body": {
+   "parent": null,
+   "joint": [
+    190,
+    385
+   ],
+   "tip": [
+    190,
+    245
+   ],
+   "z": 50,
+   "box": [
+    126,
+    210,
+    387,
+    393
+   ],
+   "files": {
+    "base": "rig/robi/body.png"
+   }
+  },
+  "head": {
+   "parent": "body",
+   "joint": [
+    190,
+    248
+   ],
+   "tip": [
+    190,
+    5
+   ],
+   "z": 60,
+   "box": [
+    0,
+    0,
+    360,
+    272
+   ],
+   "files": {
+    "base": "rig/robi/head.png"
+   }
+  },
+  "arm_l": {
+   "parent": "body",
+   "joint": [
+    112,
+    278
+   ],
+   "tip": [
+    70,
+    372
+   ],
+   "z": 45,
+   "box": [
+    24,
+    243,
+    132,
+    395
+   ],
+   "files": {
+    "base": "rig/robi/arm_l.png"
+   }
+  },
+  "arm_r": {
+   "parent": "body",
+   "joint": [
+    268,
+    288
+   ],
+   "tip": [
+    420,
+    250
+   ],
+   "z": 45,
+   "box": [
+    249,
+    236,
+    440,
+    342
+   ],
+   "files": {
+    "base": "rig/robi/arm_r.png"
+   }
+  },
+  "jet": {
+   "parent": "body",
+   "joint": [
+    190,
+    395
+   ],
+   "tip": [
+    190,
+    478
+   ],
+   "z": 10,
+   "box": [
+    130,
+    384,
+    242,
+    476
+   ],
+   "files": {
+    "base": "rig/robi/jet.png"
+   }
+  }
+ },
+ "screen": [
+  93,
+  73,
+  312,
+  206
+ ],
+ "eye_color": [
+  76,
+  241,
+  246
+ ]
+}

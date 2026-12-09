@@ -1,0 +1,281 @@
+{
+ "name": "ben",
+ "size": [
+  803,
+  1091
+ ],
+ "parts": {
+  "torso": {
+   "parent": null,
+   "joint": [
+    402,
+    600
+   ],
+   "tip": [
+    402,
+    262
+   ],
+   "z": 50,
+   "box": [
+    285,
+    260,
+    517,
+    656
+   ],
+   "files": {
+    "base": "rig/ben/torso.png"
+   }
+  },
+  "head": {
+   "parent": "torso",
+   "joint": [
+    402,
+    262
+   ],
+   "tip": [
+    402,
+    10
+   ],
+   "z": 40,
+   "box": [
+    295,
+    0,
+    507,
+    290
+   ],
+   "files": {
+    "base": "rig/ben/head.png",
+    "mouth_open": "rig/ben/head_mouth_open.png"
+   }
+  },
+  "uparm_l": {
+   "parent": "torso",
+   "joint": [
+    292,
+    300
+   ],
+   "tip": [
+    205,
+    425
+   ],
+   "z": 30,
+   "box": [
+    186,
+    273,
+    320,
+    462
+   ],
+   "files": {
+    "base": "rig/ben/uparm_l.png"
+   }
+  },
+  "fore_l": {
+   "parent": "uparm_l",
+   "joint": [
+    205,
+    425
+   ],
+   "tip": [
+    135,
+    390
+   ],
+   "z": 31,
+   "box": [
+    118,
+    372,
+    229,
+    462
+   ],
+   "files": {
+    "base": "rig/ben/fore_l.png"
+   }
+  },
+  "hand_l": {
+   "parent": "fore_l",
+   "joint": [
+    135,
+    390
+   ],
+   "tip": [
+    40,
+    330
+   ],
+   "z": 32,
+   "box": [
+    0,
+    288,
+    155,
+    418
+   ],
+   "files": {
+    "base": "rig/ben/hand_l.png"
+   }
+  },
+  "uparm_r": {
+   "parent": "torso",
+   "joint": [
+    512,
+    300
+   ],
+   "tip": [
+    598,
+    425
+   ],
+   "z": 30,
+   "box": [
+    485,
+    274,
+    617,
+    462
+   ],
+   "files": {
+    "base": "rig/ben/uparm_r.png"
+   }
+  },
+  "fore_r": {
+   "parent": "uparm_r",
+   "joint": [
+    598,
+    425
+   ],
+   "tip": [
+    668,
+    390
+   ],
+   "z": 31,
+   "box": [
+    575,
+    372,
+    686,
+    461
+   ],
+   "files": {
+    "base": "rig/ben/fore_r.png"
+   }
+  },
+  "hand_r": {
+   "parent": "fore_r",
+   "joint": [
+    668,
+    390
+   ],
+   "tip": [
+    765,
+    330
+   ],
+   "z": 32,
+   "box": [
+    649,
+    287,
+    805,
+    418
+   ],
+   "files": {
+    "base": "rig/ben/hand_r.png"
+   }
+  },
+  "thigh_l": {
+   "parent": "torso",
+   "joint": [
+    352,
+    612
+   ],
+   "tip": [
+    334,
+    820
+   ],
+   "z": 20,
+   "box": [
+    269,
+    581,
+    404,
+    829
+   ],
+   "files": {
+    "base": "rig/ben/thigh_l.png"
+   }
+  },
+  "shin_l": {
+   "parent": "thigh_l",
+   "joint": [
+    334,
+    820
+   ],
+   "tip": [
+    292,
+    1085
+   ],
+   "z": 21,
+   "box": [
+    223,
+    795,
+    380,
+    1093
+   ],
+   "files": {
+    "base": "rig/ben/shin_l.png"
+   }
+  },
+  "thigh_r": {
+   "parent": "torso",
+   "joint": [
+    452,
+    612
+   ],
+   "tip": [
+    470,
+    820
+   ],
+   "z": 20,
+   "box": [
+    400,
+    581,
+    536,
+    829
+   ],
+   "files": {
+    "base": "rig/ben/thigh_r.png"
+   }
+  },
+  "shin_r": {
+   "parent": "thigh_r",
+   "joint": [
+    470,
+    820
+   ],
+   "tip": [
+    505,
+    1085
+   ],
+   "z": 21,
+   "box": [
+    421,
+    795,
+    581,
+    1093
+   ],
+   "files": {
+    "base": "rig/ben/shin_r.png"
+   }
+  }
+ },
+ "eyes": [
+  [
+   371,
+   147
+  ],
+  [
+   434,
+   147
+  ]
+ ],
+ "eye_r": [
+  20,
+  13
+ ],
+ "skin": [
+  127,
+  86,
+  79
+ ]
+}
