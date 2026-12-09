@@ -7,19 +7,55 @@ import {H, W} from '../camera';
 // so a fixed scale factor keeps Ben's and R.O.B.I.'s size consistent between poses.
 // Anchor = bottom-centre of the sprite (Ben's boots, R.O.B.I.'s jet glow).
 
-const MOUTH_RATE = 7.5; // fallback flaps per second when no VO envelope exists
+// Fallback lip-sync (no VO yet): one open per syllable, held at least 3 frames,
+// closed at least 2 frames, mouth stays closed in the gaps between words.
+function syllables(word: string): number {
+  const m = word.toLowerCase().replace(/[^a-z]/g, '').replace(/e$/, '').match(/[aeiouy]+/g);
+  return Math.max(1, m ? m.length : 1);
+}
+
+const cache = new WeakMap<Episode, Record<Speaker, Uint8Array>>();
+function fallbackMouth(ep: Episode, fps: number): Record<Speaker, Uint8Array> {
+  const hit = cache.get(ep);
+  if (hit) return hit;
+  const n = Math.ceil(ep.durationSec * fps) + 1;
+  const out: Record<Speaker, Uint8Array> = {ben: new Uint8Array(n), robi: new Uint8Array(n)};
+  for (const l of ep.lines) {
+    const m = out[l.speaker];
+    for (const w of l.words) {
+      const f0 = Math.round(w.s * fps), f1 = Math.max(f0 + 3, Math.round(w.e * fps));
+      const k = syllables(w.w);
+      const per = (f1 - f0) / k;
+      for (let i = 0; i < k; i++) {
+        const a = Math.round(f0 + i * per);
+        const openLen = Math.max(3, Math.round(per * 0.65));
+        for (let f = a; f < Math.min(n, a + openLen); f++) m[f] = 1;
+      }
+    }
+    // enforce minimum closed run of 2 frames inside a line (no 1-frame blinks)
+    for (let f = 1; f < n - 1; f++) if (m[f] === 0 && m[f - 1] === 1 && m[f + 1] === 1) m[f] = 1;
+  }
+  cache.set(ep, out);
+  return out;
+}
 
 export function mouthOpen(ep: Episode, who: Speaker, frame: number, fps: number): boolean {
   const env = ep.mouth?.[who];
   if (env && env.length) return !!env[Math.min(frame, env.length - 1)];
-  const t = frame / fps;
+  const m = fallbackMouth(ep, fps)[who];
+  return !!m[Math.min(frame, m.length - 1)];
+}
+
+// 0..1, eased in and out around this speaker's lines: drives a gentle "talking" lift
+function speakingAmount(ep: Episode, who: Speaker, t: number): number {
+  let v = 0;
   for (const l of ep.lines) {
-    if (l.speaker !== who || t < l.start || t > l.end) continue;
-    for (const w of l.words) {
-      if (t >= w.s && t <= w.e) return Math.floor((t - w.s) * MOUTH_RATE * 2) % 2 === 0;
-    }
+    if (l.speaker !== who) continue;
+    const a = Math.min(1, Math.max(0, (t - (l.start - 0.2)) / 0.2));
+    const b = Math.min(1, Math.max(0, ((l.end + 0.25) - t) / 0.25));
+    v = Math.max(v, Math.min(a, b));
   }
-  return false;
+  return v * v * (3 - 2 * v);
 }
 
 export const Character: React.FC<{
@@ -50,7 +86,8 @@ export const Character: React.FC<{
   const idleY = who === 'robi' ? Math.sin((t * 2 * Math.PI) / 2.2) * 12 : 0;
   const idleRot = who === 'robi' ? Math.sin((t * 2 * Math.PI) / 3.1) * 1.6 : breathe * 0.35;
   const breatheS = who === 'ben' ? 1 + breathe * 0.007 : 1;
-  const talkLift = open ? -3 : 0;
+  const talk = speakingAmount(ep, who, t);
+  const talkLift = -6 * talk + Math.sin(t * 2 * Math.PI * 1.6) * 2 * talk; // smooth, never tied to mouth flaps
 
   const scale = p.scale ?? (who === 'ben' ? 1 : 0.9);
   const baseY = (p.y ?? (who === 'ben' ? 0.93 : 0.62)) * H;

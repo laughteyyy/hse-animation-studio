@@ -43,11 +43,11 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())
 
 
-def align_vo(lines, vo):
+def align_vo(lines, vo, language="en"):
     """Whisper word timestamps, matched in order to the script words (script spelling is kept)."""
     import whisper  # openai-whisper
     model = whisper.load_model("small")
-    res = model.transcribe(str(vo), language="id", word_timestamps=True,
+    res = model.transcribe(str(vo), language=language, word_timestamps=True,
                            initial_prompt=" ".join(l["text"] for l in lines))
     heard = [w for s in res["segments"] for w in s["words"]]
     hi, out = 0, []
@@ -104,11 +104,22 @@ def envelope(vo, lines, total):
         state = 1 if db[f] > on else 0 if db[f] < off else state
         if who and state:
             mouth[who][f] = 1
-    # no single-frame flickers
+    # smooth cadence: open runs >= 3 frames, closed gaps inside speech >= 2 frames
     for m in mouth.values():
         for f in range(1, n - 1):
-            if m[f] != m[f - 1] and m[f] != m[f + 1]:
-                m[f] = m[f - 1]
+            if m[f] == 0 and m[f - 1] == 1 and m[f + 1] == 1:
+                m[f] = 1
+        f = 0
+        while f < n:
+            if m[f] == 1:
+                g = f
+                while g < n and m[g] == 1:
+                    g += 1
+                for k in range(g, min(n, f + 3)):
+                    m[k] = 1
+                f = max(g, f + 3)
+            else:
+                f += 1
     return mouth
 
 
@@ -142,7 +153,7 @@ def main():
     ep_dir = Path(sys.argv[1])
     sb = json.loads((ep_dir / "storyboard.json").read_text())
     vo = ep_dir / "vo.wav"
-    lines = align_vo(sb["lines"], vo) if vo.exists() else estimate(sb["lines"])
+    lines = align_vo(sb["lines"], vo, sb.get("language", "en")) if vo.exists() else estimate(sb["lines"])
     r = resolver(lines)
     total = round(lines[-1]["end"] + sb.get("tail", 1.6), 2)
 

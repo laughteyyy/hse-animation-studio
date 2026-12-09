@@ -5,7 +5,7 @@ description: Produce HSE/K3 vertical claymation shorts with Ben and R.O.B.I.: st
 
 # HSE Claymation Studio (Ben + R.O.B.I.)
 
-One skill covering the whole chain: visual identity -> asset prompts -> storyboard -> script -> render plan/code -> QC. Format: vertical 9:16 for TikTok / Reels / Shorts. Language: casual Indonesian unless the user asks for English. The message comes first, humor makes it memorable, and humor never normalizes unsafe work.
+One skill covering the whole chain: visual identity -> asset prompts -> storyboard -> script -> render plan/code -> QC. Format: vertical 9:16 for TikTok / Reels / Shorts. Audience: international. All on-screen and spoken content is in English (dialogue, captions, titles, cards, stickers, CTA); Indonesian only if the user asks for it. Talk with the user in their own language (they write in Indonesian). The message comes first, humor makes it memorable, and humor never normalizes unsafe work.
 
 ## 0. Gatekeeper workflow (never skip a gate)
 
@@ -100,7 +100,7 @@ Seven parts: (1) Hook, (2) Dialogue Ben asks / R.O.B.I. answers, (3) Discovery, 
 - Delivery about 2.5 words per second, 0.3-0.6 s between lines, first word within the first 0.3 s. No dead air.
 - Speaker labels on every line (`BEN:`, `ROBI:`). Ben asks, R.O.B.I. explains; do not swap.
 - Closing humor only after the solution is shown, never about injury or the victim, never making an unsafe act look acceptable.
-- Write the English master only if the user wants both languages; otherwise write Indonesian directly.
+- Write in simple global English: short words, no slang that only works in one country, spell out an acronym the first time (PPE = personal protective equipment). If the user also wants Indonesian, the English script is the master.
 
 ## 8. Voice and audio
 
@@ -145,7 +145,8 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 - Never the same transition twice in a row. Whip for quick back-and-forth, zoom into a reveal, slide-up into a card scene, wipe for a change of place.
 
 **Characters**
-- Always alive: Ben breathes (tiny scale and sway), R.O.B.I. hovers (bob plus tilt), slight lift while talking.
+- Always alive: Ben breathes (tiny scale and sway), R.O.B.I. hovers (bob plus tilt), and the speaker rises gently while talking (eased in and out per line, never tied to single mouth flaps, so the body never jitters).
+- Mouth cadence: open runs at least 3 frames, closed gaps inside speech at least 2 frames, mouth closed between words. From the VO envelope when `vo.wav` exists; otherwise one open per syllable from the estimated word timing.
 - Each pose change pops in with a short squash-and-settle. Ben and R.O.B.I. get a soft contact shadow / glow pool so they sit in the scene.
 - Never mirror a sprite: it flips the HSE logo. If a character must face the other way, list the pose as REQUIRED.
 - `thumbs` is a waist-up crop: place it with the cut edge below the frame (y about 1.05, scale about 1.25).
@@ -166,6 +167,9 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 
 ## 10. Sprite processing notes
 
+- After cutting new sprites, run `python3 tools/clean_sprites.py <stem>` once (for example `ben_hips`), then check the QC sheet (`--qc out.jpg`, magenta background). It removes white background trapped between arms/legs and body, cleans the white rim, and rebuilds Ben's `_open` sprite as the `_closed` sprite plus only the feathered mouth area, so his eyes, glasses, helmet and hands never jump while he talks. Run it once per new sprite: running it again shrinks the edge another pixel.
+- If the tool prints `mouth patch SKIPPED`, the open/closed pair differs too little or too much to find the mouth: check that pair by eye.
+
 - Cut pairs by panel, remove the white background by flood fill from the border, keep inner whites (helmet highlights, reflective stripes), remove floor shadows.
 - Align the open panel to the closed one, keep the closed body and paste only the changed face region so the body never jitters.
 - Check on a magenta background; reject sprites with holes, halos or label leftovers.
@@ -174,6 +178,7 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 
 - Safety content must be technically reviewed before publication. Distinguish law, company procedure, good practice and illustration.
 - OSHA, UK HSE, ILO, ISO and Indonesian regulations (UU No. 1/1970, Permenaker, SNI) are not interchangeable; confirm country, industry, task and source.
+- For the international audience, frame advice as good practice ("follow the manufacturer's instructions and your site rules") unless the episode names one country's rule and its source.
 - Do not invent PPE requirements, exposure limits, inspection intervals or legal citations. Flag uncertain claims for review.
 - Do not depict unsafe acts as acceptable or funny. If necessary for the story, make the hazard clear and show the correction.
 - Use controlled visuals or real references for safety-critical equipment details.

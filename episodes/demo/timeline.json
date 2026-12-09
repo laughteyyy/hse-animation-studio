@@ -1,5 +1,5 @@
 {
- "durationSec": 27.49,
+ "durationSec": 30.1,
  "vo": null,
  "bgm": null,
  "sfx": {
@@ -10,18 +10,18 @@
   "ding": "episodes/demo/sfx/ding.wav"
  },
  "title": {
-  "text": "Helm Baru = Aman?",
+  "text": "New Hard Hat = Safe?",
   "highlight": [
-   "Aman?"
+   "Safe?"
   ],
-  "until": 4.9
+  "until": 5.485
  },
  "lines": [
   {
    "speaker": "ben",
-   "text": "Robi, helm gue kan masih baru.",
+   "text": "Robi, my hard hat is brand new.",
    "start": 0.25,
-   "end": 2.435,
+   "end": 2.615,
    "words": [
     {
      "w": "Robi,",
@@ -29,306 +29,381 @@
      "e": 0.56
     },
     {
-     "w": "helm",
+     "w": "my",
      "s": 0.73,
-     "e": 1.04
+     "e": 0.95
     },
     {
-     "w": "gue",
-     "s": 1.09,
-     "e": 1.355
+     "w": "hard",
+     "s": 1.0,
+     "e": 1.31
     },
     {
-     "w": "kan",
-     "s": 1.405,
-     "e": 1.67
+     "w": "hat",
+     "s": 1.36,
+     "e": 1.625
     },
     {
-     "w": "masih",
-     "s": 1.72,
-     "e": 2.075
+     "w": "is",
+     "s": 1.675,
+     "e": 1.895
     },
     {
-     "w": "baru.",
-     "s": 2.125,
-     "e": 2.435
+     "w": "brand",
+     "s": 1.945,
+     "e": 2.3
+    },
+    {
+     "w": "new.",
+     "s": 2.35,
+     "e": 2.615
     }
    ]
   },
   {
    "speaker": "robi",
-   "text": "Baru belum tentu aman, Ben.",
-   "start": 2.985,
-   "end": 4.9,
+   "text": "New doesn't always mean safe, Ben.",
+   "start": 3.165,
+   "end": 5.485,
    "words": [
     {
-     "w": "Baru",
-     "s": 2.985,
-     "e": 3.295
+     "w": "New",
+     "s": 3.165,
+     "e": 3.43
     },
     {
-     "w": "belum",
-     "s": 3.345,
-     "e": 3.7
+     "w": "doesn't",
+     "s": 3.48,
+     "e": 3.88
     },
     {
-     "w": "tentu",
-     "s": 3.75,
-     "e": 4.105
+     "w": "always",
+     "s": 3.93,
+     "e": 4.33
     },
     {
-     "w": "aman,",
-     "s": 4.155,
-     "e": 4.465
+     "w": "mean",
+     "s": 4.38,
+     "e": 4.69
+    },
+    {
+     "w": "safe,",
+     "s": 4.74,
+     "e": 5.05
     },
     {
      "w": "Ben.",
-     "s": 4.635,
-     "e": 4.9
+     "s": 5.22,
+     "e": 5.485
     }
    ]
   },
   {
    "speaker": "ben",
-   "text": "Lho, emang bisa rusak?",
-   "start": 5.45,
-   "end": 7.005,
+   "text": "Wait, it can get damaged?",
+   "start": 6.035,
+   "end": 7.86,
    "words": [
     {
-     "w": "Lho,",
-     "s": 5.45,
-     "e": 5.715
+     "w": "Wait,",
+     "s": 6.035,
+     "e": 6.345
     },
     {
-     "w": "emang",
-     "s": 5.885,
-     "e": 6.24
+     "w": "it",
+     "s": 6.515,
+     "e": 6.735
     },
     {
-     "w": "bisa",
-     "s": 6.29,
-     "e": 6.6
+     "w": "can",
+     "s": 6.785,
+     "e": 7.05
     },
     {
-     "w": "rusak?",
-     "s": 6.65,
-     "e": 7.005
+     "w": "get",
+     "s": 7.1,
+     "e": 7.365
+    },
+    {
+     "w": "damaged?",
+     "s": 7.415,
+     "e": 7.86
     }
    ]
   },
   {
    "speaker": "robi",
-   "text": "Bisa. Kebentur, kepanasan, atau jatuh.",
-   "start": 7.555,
-   "end": 10.115,
+   "text": "Yep. Knocks, heat, or a bad drop.",
+   "start": 8.41,
+   "end": 11.015,
    "words": [
     {
-     "w": "Bisa.",
-     "s": 7.555,
-     "e": 7.865
+     "w": "Yep.",
+     "s": 8.41,
+     "e": 8.675
     },
     {
-     "w": "Kebentur,",
-     "s": 8.035,
-     "e": 8.525
+     "w": "Knocks,",
+     "s": 8.845,
+     "e": 9.245
     },
     {
-     "w": "kepanasan,",
-     "s": 8.695,
-     "e": 9.23
+     "w": "heat,",
+     "s": 9.415,
+     "e": 9.725
     },
     {
-     "w": "atau",
-     "s": 9.4,
-     "e": 9.71
-    },
-    {
-     "w": "jatuh.",
-     "s": 9.76,
+     "w": "or",
+     "s": 9.895,
      "e": 10.115
+    },
+    {
+     "w": "a",
+     "s": 10.165,
+     "e": 10.34
+    },
+    {
+     "w": "bad",
+     "s": 10.39,
+     "e": 10.655
+    },
+    {
+     "w": "drop.",
+     "s": 10.705,
+     "e": 11.015
     }
    ]
   },
   {
    "speaker": "robi",
-   "text": "Makanya cek dulu sebelum dipakai.",
-   "start": 10.665,
-   "end": 12.775,
+   "text": "So check it before every use.",
+   "start": 11.565,
+   "end": 13.63,
    "words": [
     {
-     "w": "Makanya",
-     "s": 10.665,
-     "e": 11.11
-    },
-    {
-     "w": "cek",
-     "s": 11.16,
-     "e": 11.425
-    },
-    {
-     "w": "dulu",
-     "s": 11.475,
+     "w": "So",
+     "s": 11.565,
      "e": 11.785
     },
     {
-     "w": "sebelum",
+     "w": "check",
      "s": 11.835,
-     "e": 12.28
+     "e": 12.19
     },
     {
-     "w": "dipakai.",
-     "s": 12.33,
-     "e": 12.775
+     "w": "it",
+     "s": 12.24,
+     "e": 12.46
+    },
+    {
+     "w": "before",
+     "s": 12.51,
+     "e": 12.91
+    },
+    {
+     "w": "every",
+     "s": 12.96,
+     "e": 13.315
+    },
+    {
+     "w": "use.",
+     "s": 13.365,
+     "e": 13.63
     }
    ]
   },
   {
    "speaker": "ben",
-   "text": "Ceknya apa aja?",
-   "start": 13.325,
-   "end": 14.355,
+   "text": "What am I looking for?",
+   "start": 14.18,
+   "end": 15.795,
    "words": [
     {
-     "w": "Ceknya",
-     "s": 13.325,
-     "e": 13.725
+     "w": "What",
+     "s": 14.18,
+     "e": 14.49
     },
     {
-     "w": "apa",
-     "s": 13.775,
-     "e": 14.04
+     "w": "am",
+     "s": 14.54,
+     "e": 14.76
     },
     {
-     "w": "aja?",
-     "s": 14.09,
-     "e": 14.355
+     "w": "I",
+     "s": 14.81,
+     "e": 14.985
+    },
+    {
+     "w": "looking",
+     "s": 15.035,
+     "e": 15.48
+    },
+    {
+     "w": "for?",
+     "s": 15.53,
+     "e": 15.795
     }
    ]
   },
   {
    "speaker": "robi",
-   "text": "Retak, penyok, sama tali dalamnya.",
-   "start": 14.905,
-   "end": 17.21,
+   "text": "Cracks, dents, and the inside straps.",
+   "start": 16.345,
+   "end": 18.92,
    "words": [
     {
-     "w": "Retak,",
-     "s": 14.905,
-     "e": 15.26
+     "w": "Cracks,",
+     "s": 16.345,
+     "e": 16.745
     },
     {
-     "w": "penyok,",
-     "s": 15.43,
-     "e": 15.83
+     "w": "dents,",
+     "s": 16.915,
+     "e": 17.27
     },
     {
-     "w": "sama",
-     "s": 16.0,
-     "e": 16.31
+     "w": "and",
+     "s": 17.44,
+     "e": 17.705
     },
     {
-     "w": "tali",
-     "s": 16.36,
-     "e": 16.67
+     "w": "the",
+     "s": 17.755,
+     "e": 18.02
     },
     {
-     "w": "dalamnya.",
-     "s": 16.72,
-     "e": 17.21
+     "w": "inside",
+     "s": 18.07,
+     "e": 18.47
+    },
+    {
+     "w": "straps.",
+     "s": 18.52,
+     "e": 18.92
     }
    ]
   },
   {
    "speaker": "ben",
-   "text": "Kalau ketemu yang rusak?",
-   "start": 17.76,
-   "end": 19.33,
+   "text": "And if I find damage?",
+   "start": 19.47,
+   "end": 21.04,
    "words": [
     {
-     "w": "Kalau",
-     "s": 17.76,
-     "e": 18.115
+     "w": "And",
+     "s": 19.47,
+     "e": 19.735
     },
     {
-     "w": "ketemu",
-     "s": 18.165,
-     "e": 18.565
+     "w": "if",
+     "s": 19.785,
+     "e": 20.005
     },
     {
-     "w": "yang",
-     "s": 18.615,
-     "e": 18.925
+     "w": "I",
+     "s": 20.055,
+     "e": 20.23
     },
     {
-     "w": "rusak?",
-     "s": 18.975,
-     "e": 19.33
+     "w": "find",
+     "s": 20.28,
+     "e": 20.59
+    },
+    {
+     "w": "damage?",
+     "s": 20.64,
+     "e": 21.04
     }
    ]
   },
   {
    "speaker": "robi",
-   "text": "Jangan dipakai. Lapor ke supervisor.",
-   "start": 19.88,
-   "end": 22.2,
+   "text": "Don't wear it. Tell your supervisor.",
+   "start": 21.59,
+   "end": 24.0,
    "words": [
     {
-     "w": "Jangan",
-     "s": 19.88,
-     "e": 20.28
+     "w": "Don't",
+     "s": 21.59,
+     "e": 21.9
     },
     {
-     "w": "dipakai.",
-     "s": 20.33,
-     "e": 20.775
+     "w": "wear",
+     "s": 21.95,
+     "e": 22.26
     },
     {
-     "w": "Lapor",
-     "s": 20.945,
-     "e": 21.3
+     "w": "it.",
+     "s": 22.31,
+     "e": 22.53
     },
     {
-     "w": "ke",
-     "s": 21.35,
-     "e": 21.57
+     "w": "Tell",
+     "s": 22.7,
+     "e": 23.01
+    },
+    {
+     "w": "your",
+     "s": 23.06,
+     "e": 23.37
     },
     {
      "w": "supervisor.",
-     "s": 21.62,
-     "e": 22.2
+     "s": 23.42,
+     "e": 24.0
     }
    ]
   },
   {
    "speaker": "ben",
-   "text": "Siap! Pulang tetap senyum lebar!",
-   "start": 22.75,
-   "end": 24.89,
+   "text": "Got it! Let's go home with a big smile!",
+   "start": 24.55,
+   "end": 27.5,
    "words": [
     {
-     "w": "Siap!",
-     "s": 22.75,
-     "e": 23.06
+     "w": "Got",
+     "s": 24.55,
+     "e": 24.815
     },
     {
-     "w": "Pulang",
-     "s": 23.23,
-     "e": 23.63
+     "w": "it!",
+     "s": 24.865,
+     "e": 25.085
     },
     {
-     "w": "tetap",
-     "s": 23.68,
-     "e": 24.035
+     "w": "Let's",
+     "s": 25.255,
+     "e": 25.565
     },
     {
-     "w": "senyum",
-     "s": 24.085,
-     "e": 24.485
+     "w": "go",
+     "s": 25.615,
+     "e": 25.835
     },
     {
-     "w": "lebar!",
-     "s": 24.535,
-     "e": 24.89
+     "w": "home",
+     "s": 25.885,
+     "e": 26.195
+    },
+    {
+     "w": "with",
+     "s": 26.245,
+     "e": 26.555
+    },
+    {
+     "w": "a",
+     "s": 26.605,
+     "e": 26.78
+    },
+    {
+     "w": "big",
+     "s": 26.83,
+     "e": 27.095
+    },
+    {
+     "w": "smile!",
+     "s": 27.145,
+     "e": 27.5
     }
    ]
   }
@@ -346,13 +421,13 @@
     "x": 0.73,
     "poses": [
      [
-      2.985,
+      3.165,
       "present"
      ]
     ]
    },
    "start": 0.0,
-   "end": 5.33
+   "end": 5.915
   },
   {
    "bg": "bg_gudang",
@@ -366,8 +441,8 @@
     "pose": "present",
     "x": 0.73
    },
-   "start": 5.33,
-   "end": 7.435
+   "start": 5.915,
+   "end": 8.29
   },
   {
    "bg": "bg_gudang",
@@ -381,8 +456,8 @@
     "pose": "warning",
     "x": 0.73
    },
-   "start": 7.435,
-   "end": 10.545
+   "start": 8.29,
+   "end": 11.445
   },
   {
    "bg": "bg_gudang",
@@ -396,8 +471,8 @@
     "pose": "point",
     "x": 0.73
    },
-   "start": 10.545,
-   "end": 13.205
+   "start": 11.445,
+   "end": 14.06
   },
   {
    "bg": "bg_gudang",
@@ -411,8 +486,8 @@
     "pose": "point",
     "x": 0.73
    },
-   "start": 13.205,
-   "end": 14.785
+   "start": 14.06,
+   "end": 16.225
   },
   {
    "bg": "bg_produksi",
@@ -428,8 +503,8 @@
     "x": 0.74,
     "y": 0.66
    },
-   "start": 14.785,
-   "end": 17.64
+   "start": 16.225,
+   "end": 19.35
   },
   {
    "bg": "bg_produksi",
@@ -443,8 +518,8 @@
     "pose": "scan",
     "x": 0.73
    },
-   "start": 17.64,
-   "end": 19.76
+   "start": 19.35,
+   "end": 21.47
   },
   {
    "bg": "bg_produksi",
@@ -459,16 +534,16 @@
     "x": 0.73,
     "poses": [
      [
-      20.945,
+      22.7,
       "checklist"
      ]
     ]
    },
    "shake": [
-    19.93
+    21.64
    ],
-   "start": 19.76,
-   "end": 22.63
+   "start": 21.47,
+   "end": 24.43
   },
   {
    "bg": "bg_halaman_sore",
@@ -480,8 +555,8 @@
     "y": 1.05,
     "scale": 1.25,
     "blinkAt": [
-     25.24,
-     26.79
+     27.85,
+     29.4
     ]
    },
    "robi": {
@@ -489,29 +564,29 @@
     "x": 0.76,
     "y": 0.5
    },
-   "start": 22.63,
-   "end": 27.49
+   "start": 24.43,
+   "end": 30.1
   }
  ],
  "cards": [
   {
-   "start": 14.805,
-   "end": 17.91,
-   "title": "Cek helm sebelum dipakai",
+   "start": 16.245,
+   "end": 19.62,
+   "title": "Check before every use",
    "items": [
     {
-     "text": "Retak",
-     "at": 14.905,
+     "text": "Cracks",
+     "at": 16.345,
      "mark": "check"
     },
     {
-     "text": "Penyok",
-     "at": 15.43,
+     "text": "Dents",
+     "at": 16.915,
      "mark": "check"
     },
     {
-     "text": "Tali dalam (suspensi)",
-     "at": 16.36,
+     "text": "Inside straps (suspension)",
+     "at": 18.07,
      "mark": "check"
     }
    ]
@@ -519,45 +594,45 @@
  ],
  "stickers": [
   {
-   "at": 8.035,
-   "end": 10.665,
-   "text": "Kebentur",
+   "at": 8.845,
+   "end": 11.565,
+   "text": "Knocks",
    "style": "warn",
    "x": 0.3,
    "y": 0.2,
    "rot": -6
   },
   {
-   "at": 8.695,
-   "end": 10.665,
-   "text": "Kepanasan",
+   "at": 9.415,
+   "end": 11.565,
+   "text": "Heat",
    "style": "warn",
-   "x": 0.68,
+   "x": 0.7,
    "y": 0.27,
    "rot": 5
   },
   {
-   "at": 9.76,
-   "end": 10.665,
-   "text": "Jatuh",
+   "at": 10.705,
+   "end": 11.565,
+   "text": "Drops",
    "style": "warn",
    "x": 0.36,
    "y": 0.34,
    "rot": -3
   },
   {
-   "at": 19.88,
-   "end": 22.4,
-   "text": "JANGAN DIPAKAI",
+   "at": 21.59,
+   "end": 24.2,
+   "text": "DON'T WEAR IT",
    "style": "stamp-bad",
    "x": 0.5,
    "y": 0.2,
    "rot": -7
   },
   {
-   "at": 20.945,
-   "end": 22.4,
-   "text": "Lapor supervisor",
+   "at": 22.7,
+   "end": 24.2,
+   "text": "Tell your supervisor",
    "style": "tag",
    "x": 0.5,
    "y": 0.31,
@@ -566,19 +641,19 @@
   }
  ],
  "recap": {
-  "start": 24.89,
+  "start": 27.5,
   "items": [
    {
-    "text": "Cek helm sebelum dipakai",
-    "at": 24.99
+    "text": "Check before every use",
+    "at": 27.6
    },
    {
-    "text": "Rusak? Jangan dipakai",
-    "at": 25.59
+    "text": "Damaged? Don't wear it",
+    "at": 28.2
    },
    {
-    "text": "Lapor supervisor",
-    "at": 26.19
+    "text": "Tell your supervisor",
+    "at": 28.8
    }
   ]
  }
