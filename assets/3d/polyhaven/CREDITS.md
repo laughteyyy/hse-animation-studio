@@ -1,0 +1,17 @@
+- metal_tool_chest (models) - Poly Haven, CC0 - https://polyhaven.com/a/metal_tool_chest
+- barrel_03 (models) - Poly Haven, CC0 - https://polyhaven.com/a/barrel_03
+- wooden_crate_02 (models) - Poly Haven, CC0 - https://polyhaven.com/a/wooden_crate_02
+- cardboard_box_01 (models) - Poly Haven, CC0 - https://polyhaven.com/a/cardboard_box_01
+- ladder_sectioned_01 (models) - Poly Haven, CC0 - https://polyhaven.com/a/ladder_sectioned_01
+- korean_fire_extinguisher_01 (models) - Poly Haven, CC0 - https://polyhaven.com/a/korean_fire_extinguisher_01
+- hanging_industrial_lamp (models) - Poly Haven, CC0 - https://polyhaven.com/a/hanging_industrial_lamp
+- industrial_storage_cart (models) - Poly Haven, CC0 - https://polyhaven.com/a/industrial_storage_cart
+- metal_toolbox (models) - Poly Haven, CC0 - https://polyhaven.com/a/metal_toolbox
+- studio_small_09 (hdris) - Poly Haven, CC0 - https://polyhaven.com/a/studio_small_09
+- modular_industrial_pipes_01 (models) - Poly Haven, CC0 - https://polyhaven.com/a/modular_industrial_pipes_01
+- flood_lights (models) - Poly Haven, CC0 - https://polyhaven.com/a/flood_lights
+- industrial_wall_lamp (models) - Poly Haven, CC0 - https://polyhaven.com/a/industrial_wall_lamp
+- drawer_cabinet (models) - Poly Haven, CC0 - https://polyhaven.com/a/drawer_cabinet
+- metal_stool_02 (models) - Poly Haven, CC0 - https://polyhaven.com/a/metal_stool_02
+- industrial_pastic_container (models) - Poly Haven, CC0 - https://polyhaven.com/a/industrial_pastic_container
+- mounted_fluorescent_lights (models) - Poly Haven, CC0 - https://polyhaven.com/a/mounted_fluorescent_lights
