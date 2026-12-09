@@ -4,10 +4,11 @@
 import React from 'react';
 import {Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useJson} from '../rig/Puppet';
+import {JetFlame} from './JetFlame';
 
 export type ClipInfo = {
   file: string; poster: string; who: string; fps: number; frames: number; dur: number;
-  size: [number, number]; anchor: [number, number]; loop: boolean; tags: string[]; fig_h?: number;
+  size: [number, number]; anchor: [number, number]; loop: boolean; tags: string[]; fig_h?: number; jet?: [number, number, number][];
 };
 export type ClipItem = {t: number; clip: string; flip?: boolean; speed?: number};
 
@@ -51,6 +52,14 @@ export const ClipActor: React.FC<{
               transform: `scale(${it.flip ? -s : s}, ${s}) translate(${-info.anchor[0]}px, ${-info.anchor[1]}px)`,
             }}>
               {info.loop ? <Loop durationInFrames={clipFrames}>{video}</Loop> : video}
+              {info.jet?.length ? (() => {
+                // which source frame is on screen now -> where the nozzle is
+                const local = (frame - start) / fps * (it.speed ?? 1);
+                let k = Math.floor(local * info.fps);
+                k = info.loop ? ((k % info.jet.length) + info.jet.length) % info.jet.length : Math.min(info.jet.length - 1, Math.max(0, k));
+                const [jx, jy, jw] = info.jet[k];
+                return <JetFlame x={jx} y={jy} w={Math.max(40, Math.min(jw, info.size[0] * 0.2))} t={t} seed={i + 3} />;
+              })() : null}
             </div>
           </Sequence>
         );

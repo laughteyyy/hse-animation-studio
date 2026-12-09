@@ -47,6 +47,13 @@ def matte(src, who):
     for i, f in enumerate(files):
         rgb = np.asarray(Image.open(f).convert("RGB")).astype(np.float32)
         a = np.clip(0.25 * rd(i - 1) + 0.5 * rd(i) + 0.25 * rd(i + 1), 0, 1)   # temporal smoothing
+        a = np.clip((a - 0.12) / 0.88, 0, 1)            # drop faint haze / soft floor shadow around the figure
+        if who == "robi":
+            # the matte model treats the cyan jet glow as background: keep clearly cyan pixels
+            r_, g_, b_ = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+            chroma = rgb.max(2) - rgb.min(2)
+            cyan = (b_ > r_ + 35) & (g_ > r_ + 20) & (chroma > 45)
+            a = np.where(cyan, np.maximum(a, np.clip((chroma - 40) / 90, 0, 1)), a)
         # background colour estimate from the frame border (white or light grey)
         border = np.concatenate([rgb[:8].reshape(-1, 3), rgb[-8:].reshape(-1, 3), rgb[:, :8].reshape(-1, 3), rgb[:, -8:].reshape(-1, 3)])
         bg = np.median(border, axis=0)
@@ -119,8 +126,24 @@ def cut():
             for f in glob.glob(os.path.join(tmp, "*.png")):
                 os.remove(f)
         os.makedirs(tmp, exist_ok=True)
+        jet = []
         for k, im in enumerate(frames):
-            Image.fromarray(np.clip(im[y0:y1, x0:x1], 0, 255).astype(np.uint8)).save(os.path.join(tmp, f"{k:05d}.png"))
+            crop = np.clip(im[y0:y1, x0:x1], 0, 255)
+            Image.fromarray(crop.astype(np.uint8)).save(os.path.join(tmp, f"{k:05d}.png"))
+            if meta["who"] == "robi":
+                # jet nozzle per frame: top of the cyan glow under the body (fallback: bottom of the body)
+                c = crop[..., :3]; al = crop[..., 3] > 80
+                cy_ = al & (c[..., 2] > c[..., 0] + 35) & (c[..., 1] > c[..., 0] + 20)
+                h_ = crop.shape[0]
+                cy_[: int(h_ * 0.45)] = False
+                ys_, xs_ = np.where(cy_)
+                if len(ys_) > 30:
+                    top = ys_ < ys_.min() + max(4, (ys_.max() - ys_.min()) * 0.15)
+                    jet.append([float(xs_[top].mean()), float(ys_.min()), float(xs_[top].max() - xs_[top].min() + 1)])
+                else:
+                    ys_, xs_ = np.where(al)
+                    low = ys_ > ys_.max() - 6
+                    jet.append([float(xs_[low].mean()), float(ys_.max()), 60.0])
         out = os.path.join(OUT, f"{seg['name']}.webm")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(tmp, "%05d.png"),
                         "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "26", "-row-mt", "1",
@@ -133,7 +156,7 @@ def cut():
         index[seg["name"]] = {"fig_h": fig_h, "file": f"clips/{seg['name']}.webm", "poster": f"clips/{seg['name']}.png", "who": meta["who"],
                               "fps": fps, "frames": len(frames), "dur": len(frames) / fps, "size": [int(x1 - x0), int(y1 - y0)],
                               "anchor": [float(target[0] - x0), float(target[1] - y0)], "loop": bool(seg.get("loop")),
-                              "tags": seg.get("tags", [])}
+                              "tags": seg.get("tags", []), **({"jet": [[round(v, 1) for v in j] for j in jet]} if jet else {})}
         print(f"{seg['name']}: {len(frames)} frames, {len(frames)/fps:.2f}s, loop={bool(seg.get('loop'))}")
     json.dump(index, open(os.path.join(OUT, "clips.json"), "w"), indent=1)
 
