@@ -1,0 +1,15 @@
+{
+  "_note": "ElevenLabs Voice Design voices made for this series (AI-designed, not cloned from a real person). Keep IDs and settings locked so every episode sounds the same.",
+  "ben": {
+    "voice_id": "PASTE_BEN_VOICE_ID",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "seed": 1101
+  },
+  "robi": {
+    "voice_id": "PASTE_ROBI_VOICE_ID",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": true},
+    "seed": 2202
+  }
+}

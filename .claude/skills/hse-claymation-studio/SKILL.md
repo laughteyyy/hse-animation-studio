@@ -10,8 +10,8 @@ One skill covering the whole chain: visual identity -> asset prompts -> storyboa
 ## 0. Gatekeeper workflow (never skip a gate)
 
 - **Stage 1 - Storyboard.** Pick the mode (section 6), write the scene list (pose, background, camera, callouts). Stop and wait for approval.
-- **Stage 2 - Script + assets.** Write the dialogue script (section 7) as a recording script for the user, and list assets as PROVIDED / REQUIRED / GENERATED / REUSABLE (section 12). Stop and wait for approval.
-- **Stage 3 - Render.** Only after the user supplies the voice recordings and approves the assets: alignment, timeline, render code, audio mix, QC.
+- **Stage 2 - Script + assets.** Write the dialogue script (section 7) and list assets as PROVIDED / REQUIRED / GENERATED / REUSABLE (section 12). Render a silent animatic (estimated timing) so the user can judge pacing. Stop and wait for approval.
+- **Stage 3 - Voice + render.** After the script is approved: generate the VO with the series voices (section 8), then timeline, render, audio mix, QC.
 
 If the user is plainly absent or says "gas", state the assumption at the top and continue, but still stop before any irreversible step.
 
@@ -104,9 +104,12 @@ Seven parts: (1) Hook, (2) Dialogue Ben asks / R.O.B.I. answers, (3) Discovery, 
 
 ## 8. Voice and audio
 
-- **Never generate, clone, synthesize or replace character voices.** The user records or supplies approved VO. Stage 2 is a recording script, not TTS.
-- Allowed on supplied VO: clean, trim, balance, sync, and a robot effect on R.O.B.I.'s recording (approved by the user) as long as the performance is not replaced.
-- Ben: young male voice. R.O.B.I.: young male voice with light futuristic/robot effect, warm and playful, never stiff or babyish.
+- **Series voices:** Ben and R.O.B.I. speak with the user's ElevenLabs **Voice Design** voices (AI-designed for this series, not cloned from a real person). Their IDs and locked settings (model, stability, similarity, style, seed) live in `assets/voices.json`; never change them between episodes without the user's approval, so the characters always sound the same.
+- `python3 tools/elevenlabs_vo.py episodes/<ep>` generates one take per line (cached; `--redo N` regenerates a line), applies the fixed chain per character (Ben: clean + compress; R.O.B.I.: the same plus a light robot colour), places the lines with their pauses into `vo.wav`, and writes exact word timings to `vo_words.json`. Then `tools/build_timeline.py` uses those timings and the VO envelope for lip-sync.
+- The ElevenLabs key is a network secret for `api.elevenlabs.io` in the `hse-animation-studio` cloud environment (header `xi-api-key`); never ask for it in chat.
+- Never clone or imitate a real person's voice (no celebrity or voice-actor sound-alikes) without that person's written consent. Never use other TTS voices for the characters. A line that sounds off is regenerated (`--redo`), not hand-pitched.
+- Delivery: Ben young, curious, warm; R.O.B.I. young, warm, playful, lightly futuristic, never stiff or babyish. Use the text itself for delivery (punctuation, short sentences); add per-line `"pause"` seconds in the storyboard for comic timing.
+- The user's own recordings remain allowed: put them in `episodes/<ep>/vo.wav` and the Whisper alignment path is used instead.
 - BGM and SFX live in `assets/audio/bgm/` and `assets/audio/sfx/`. The user adds files over time and may add a short `assets/audio/CATALOG.md` listing file, mood, and best use. Read the folder and catalog before choosing; the user's library is not mandatory, so add other sounds only when needed and say so.
 - Mix: BGM is a continuous bed from the first frame to the end card, ducked about 12 dB under the VO (fast attack, slow release; up to 17 dB if the track is busy). SFX on every visual event (section 9b). Final loudness -16 LUFS integrated, true peak below -1 dBTP.
 
@@ -170,7 +173,7 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 - **Blender** (`blender -b`): 3D clay props, parallax layers or a set extension rendered to PNG layers, then composited in `studio/`. Characters stay the approved 2D sprites; do not remodel Ben or R.O.B.I. in 3D.
 - **huashu-motion** (skill + `om` CLI): standalone motion-graphics inserts such as a stat count-up, a kinetic title card or a data chart, rendered to MP4/MOV and dropped into an episode as a cutaway. Its `om qa` motion curve is a useful second check on a finished episode.
 - **lemo-opuscar** (plugin `/lemo-opuscar:lemo-opuscar`): a library of code-rendered film styles; borrow a technique for a special episode or a cold open. Films we make with it are ours (commercial use allowed); its docs are CC BY-NC 4.0, so follow and adapt them for our films but do not copy its text into this repository.
-- Voice rule still applies to every tool: their TTS and voice features (`om voice --text`, lemo-opuscar voice packages) are never used for Ben or R.O.B.I.; only the user's own recordings. Use them only for scratch timing if the user asks, and never ship it.
+- Voice rule applies to every tool: their TTS features (`om voice --text`, lemo-opuscar voice packages) are never used for Ben or R.O.B.I.; the characters only speak with the series voices of section 8.
 
 ## 10. Sprite processing notes
 
@@ -200,7 +203,7 @@ Classify every asset: PROVIDED (user supplied), REQUIRED (user must supply befor
 - Character: matches latest reference; correct face/screen, PPE, logos, proportions; no unrequested props.
 - Sprites: clean alpha, zero body jitter, consistent scale between poses.
 - Environment: clay style, no company names, space for staging.
-- Audio: VO intact, robot effect only as approved, BGM ducked, -16 LUFS.
+- Audio: series voices from `assets/voices.json` only, settings unchanged, robot colour only on R.O.B.I., BGM ducked, -16 LUFS.
 - Timing: lip-sync on, callouts and SFX aligned, text readable on a phone, duration in range.
 - Edit: cut every 2-4 s, every shot moves, no transition repeated back to back, captions on every line with speaker colours, no text in the platform UI zones, no mirrored sprites.
 - HSE: PPE correct, no unsafe behavior normalized, no invented technical details.

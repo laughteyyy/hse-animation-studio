@@ -1,0 +1,1194 @@
+{
+ "durationSec": 60.17,
+ "vo": null,
+ "bgm": null,
+ "sfx": {
+  "pop": "episodes/demo/sfx/pop.wav",
+  "whoosh": "episodes/demo/sfx/whoosh.wav",
+  "stamp": "episodes/demo/sfx/stamp.wav",
+  "tick": "episodes/demo/sfx/tick.wav",
+  "ding": "episodes/demo/sfx/ding.wav"
+ },
+ "title": {
+  "text": "Gloves = Safe Hands?",
+  "highlight": [
+   "Safe"
+  ],
+  "until": 3.91
+ },
+ "lines": [
+  {
+   "speaker": "ben",
+   "text": "Robi! Gloves on. My hands are safe now, right?",
+   "start": 0.25,
+   "end": 3.71,
+   "words": [
+    {
+     "w": "Robi!",
+     "s": 0.25,
+     "e": 0.56
+    },
+    {
+     "w": "Gloves",
+     "s": 0.73,
+     "e": 1.13
+    },
+    {
+     "w": "on.",
+     "s": 1.18,
+     "e": 1.4
+    },
+    {
+     "w": "My",
+     "s": 1.57,
+     "e": 1.79
+    },
+    {
+     "w": "hands",
+     "s": 1.84,
+     "e": 2.195
+    },
+    {
+     "w": "are",
+     "s": 2.245,
+     "e": 2.51
+    },
+    {
+     "w": "safe",
+     "s": 2.56,
+     "e": 2.87
+    },
+    {
+     "w": "now,",
+     "s": 2.92,
+     "e": 3.185
+    },
+    {
+     "w": "right?",
+     "s": 3.355,
+     "e": 3.71
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "From cuts, maybe. Not from pinch points.",
+   "start": 4.26,
+   "end": 7.105,
+   "words": [
+    {
+     "w": "From",
+     "s": 4.26,
+     "e": 4.57
+    },
+    {
+     "w": "cuts,",
+     "s": 4.62,
+     "e": 4.93
+    },
+    {
+     "w": "maybe.",
+     "s": 5.1,
+     "e": 5.455
+    },
+    {
+     "w": "Not",
+     "s": 5.625,
+     "e": 5.89
+    },
+    {
+     "w": "from",
+     "s": 5.94,
+     "e": 6.25
+    },
+    {
+     "w": "pinch",
+     "s": 6.3,
+     "e": 6.655
+    },
+    {
+     "w": "points.",
+     "s": 6.705,
+     "e": 7.105
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Pinch points? Is that a crab thing?",
+   "start": 7.725,
+   "end": 10.27,
+   "words": [
+    {
+     "w": "Pinch",
+     "s": 7.725,
+     "e": 8.08
+    },
+    {
+     "w": "points?",
+     "s": 8.13,
+     "e": 8.53
+    },
+    {
+     "w": "Is",
+     "s": 8.7,
+     "e": 8.92
+    },
+    {
+     "w": "that",
+     "s": 8.97,
+     "e": 9.28
+    },
+    {
+     "w": "a",
+     "s": 9.33,
+     "e": 9.505
+    },
+    {
+     "w": "crab",
+     "s": 9.555,
+     "e": 9.865
+    },
+    {
+     "w": "thing?",
+     "s": 9.915,
+     "e": 10.27
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Close! It's where two parts move together.",
+   "start": 10.94,
+   "end": 13.755,
+   "words": [
+    {
+     "w": "Close!",
+     "s": 10.94,
+     "e": 11.295
+    },
+    {
+     "w": "It's",
+     "s": 11.465,
+     "e": 11.73
+    },
+    {
+     "w": "where",
+     "s": 11.78,
+     "e": 12.135
+    },
+    {
+     "w": "two",
+     "s": 12.185,
+     "e": 12.45
+    },
+    {
+     "w": "parts",
+     "s": 12.5,
+     "e": 12.855
+    },
+    {
+     "w": "move",
+     "s": 12.905,
+     "e": 13.215
+    },
+    {
+     "w": "together.",
+     "s": 13.265,
+     "e": 13.755
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Rollers, gears, closing doors, a load coming down.",
+   "start": 14.305,
+   "end": 17.81,
+   "words": [
+    {
+     "w": "Rollers,",
+     "s": 14.305,
+     "e": 14.75
+    },
+    {
+     "w": "gears,",
+     "s": 14.92,
+     "e": 15.275
+    },
+    {
+     "w": "closing",
+     "s": 15.445,
+     "e": 15.89
+    },
+    {
+     "w": "doors,",
+     "s": 15.94,
+     "e": 16.295
+    },
+    {
+     "w": "a",
+     "s": 16.465,
+     "e": 16.64
+    },
+    {
+     "w": "load",
+     "s": 16.69,
+     "e": 17.0
+    },
+    {
+     "w": "coming",
+     "s": 17.05,
+     "e": 17.45
+    },
+    {
+     "w": "down.",
+     "s": 17.5,
+     "e": 17.81
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "And my hand gets stuck in the middle.",
+   "start": 18.36,
+   "end": 21.055,
+   "words": [
+    {
+     "w": "And",
+     "s": 18.36,
+     "e": 18.625
+    },
+    {
+     "w": "my",
+     "s": 18.675,
+     "e": 18.895
+    },
+    {
+     "w": "hand",
+     "s": 18.945,
+     "e": 19.255
+    },
+    {
+     "w": "gets",
+     "s": 19.305,
+     "e": 19.615
+    },
+    {
+     "w": "stuck",
+     "s": 19.665,
+     "e": 20.02
+    },
+    {
+     "w": "in",
+     "s": 20.07,
+     "e": 20.29
+    },
+    {
+     "w": "the",
+     "s": 20.34,
+     "e": 20.605
+    },
+    {
+     "w": "middle.",
+     "s": 20.655,
+     "e": 21.055
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Exactly. And a glove can't stop that force.",
+   "start": 21.605,
+   "end": 24.6,
+   "words": [
+    {
+     "w": "Exactly.",
+     "s": 21.605,
+     "e": 22.05
+    },
+    {
+     "w": "And",
+     "s": 22.22,
+     "e": 22.485
+    },
+    {
+     "w": "a",
+     "s": 22.535,
+     "e": 22.71
+    },
+    {
+     "w": "glove",
+     "s": 22.76,
+     "e": 23.115
+    },
+    {
+     "w": "can't",
+     "s": 23.165,
+     "e": 23.475
+    },
+    {
+     "w": "stop",
+     "s": 23.525,
+     "e": 23.835
+    },
+    {
+     "w": "that",
+     "s": 23.885,
+     "e": 24.195
+    },
+    {
+     "w": "force.",
+     "s": 24.245,
+     "e": 24.6
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Okay. So how do I stay out?",
+   "start": 25.27,
+   "end": 27.455,
+   "words": [
+    {
+     "w": "Okay.",
+     "s": 25.27,
+     "e": 25.58
+    },
+    {
+     "w": "So",
+     "s": 25.75,
+     "e": 25.97
+    },
+    {
+     "w": "how",
+     "s": 26.02,
+     "e": 26.285
+    },
+    {
+     "w": "do",
+     "s": 26.335,
+     "e": 26.555
+    },
+    {
+     "w": "I",
+     "s": 26.605,
+     "e": 26.78
+    },
+    {
+     "w": "stay",
+     "s": 26.83,
+     "e": 27.14
+    },
+    {
+     "w": "out?",
+     "s": 27.19,
+     "e": 27.455
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "One. Spot it before you reach.",
+   "start": 28.005,
+   "end": 30.19,
+   "words": [
+    {
+     "w": "One.",
+     "s": 28.005,
+     "e": 28.27
+    },
+    {
+     "w": "Spot",
+     "s": 28.44,
+     "e": 28.75
+    },
+    {
+     "w": "it",
+     "s": 28.8,
+     "e": 29.02
+    },
+    {
+     "w": "before",
+     "s": 29.07,
+     "e": 29.47
+    },
+    {
+     "w": "you",
+     "s": 29.52,
+     "e": 29.785
+    },
+    {
+     "w": "reach.",
+     "s": 29.835,
+     "e": 30.19
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Two. Use a tool, not your fingers.",
+   "start": 30.74,
+   "end": 33.315,
+   "words": [
+    {
+     "w": "Two.",
+     "s": 30.74,
+     "e": 31.005
+    },
+    {
+     "w": "Use",
+     "s": 31.175,
+     "e": 31.44
+    },
+    {
+     "w": "a",
+     "s": 31.49,
+     "e": 31.665
+    },
+    {
+     "w": "tool,",
+     "s": 31.715,
+     "e": 32.025
+    },
+    {
+     "w": "not",
+     "s": 32.195,
+     "e": 32.46
+    },
+    {
+     "w": "your",
+     "s": 32.51,
+     "e": 32.82
+    },
+    {
+     "w": "fingers.",
+     "s": 32.87,
+     "e": 33.315
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Three. If it's moving, hands off.",
+   "start": 33.865,
+   "end": 36.215,
+   "words": [
+    {
+     "w": "Three.",
+     "s": 33.865,
+     "e": 34.22
+    },
+    {
+     "w": "If",
+     "s": 34.39,
+     "e": 34.61
+    },
+    {
+     "w": "it's",
+     "s": 34.66,
+     "e": 34.925
+    },
+    {
+     "w": "moving,",
+     "s": 34.975,
+     "e": 35.375
+    },
+    {
+     "w": "hands",
+     "s": 35.545,
+     "e": 35.9
+    },
+    {
+     "w": "off.",
+     "s": 35.95,
+     "e": 36.215
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Need to reach in? Stop it first.",
+   "start": 36.765,
+   "end": 39.175,
+   "words": [
+    {
+     "w": "Need",
+     "s": 36.765,
+     "e": 37.075
+    },
+    {
+     "w": "to",
+     "s": 37.125,
+     "e": 37.345
+    },
+    {
+     "w": "reach",
+     "s": 37.395,
+     "e": 37.75
+    },
+    {
+     "w": "in?",
+     "s": 37.8,
+     "e": 38.02
+    },
+    {
+     "w": "Stop",
+     "s": 38.19,
+     "e": 38.5
+    },
+    {
+     "w": "it",
+     "s": 38.55,
+     "e": 38.77
+    },
+    {
+     "w": "first.",
+     "s": 38.82,
+     "e": 39.175
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Then lock it out, the way your site says.",
+   "start": 39.725,
+   "end": 42.81,
+   "words": [
+    {
+     "w": "Then",
+     "s": 39.725,
+     "e": 40.035
+    },
+    {
+     "w": "lock",
+     "s": 40.085,
+     "e": 40.395
+    },
+    {
+     "w": "it",
+     "s": 40.445,
+     "e": 40.665
+    },
+    {
+     "w": "out,",
+     "s": 40.715,
+     "e": 40.98
+    },
+    {
+     "w": "the",
+     "s": 41.15,
+     "e": 41.415
+    },
+    {
+     "w": "way",
+     "s": 41.465,
+     "e": 41.73
+    },
+    {
+     "w": "your",
+     "s": 41.78,
+     "e": 42.09
+    },
+    {
+     "w": "site",
+     "s": 42.14,
+     "e": 42.45
+    },
+    {
+     "w": "says.",
+     "s": 42.5,
+     "e": 42.81
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Even for a quick fix?",
+   "start": 43.36,
+   "end": 44.93,
+   "words": [
+    {
+     "w": "Even",
+     "s": 43.36,
+     "e": 43.67
+    },
+    {
+     "w": "for",
+     "s": 43.72,
+     "e": 43.985
+    },
+    {
+     "w": "a",
+     "s": 44.035,
+     "e": 44.21
+    },
+    {
+     "w": "quick",
+     "s": 44.26,
+     "e": 44.615
+    },
+    {
+     "w": "fix?",
+     "s": 44.665,
+     "e": 44.93
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Especially for a quick fix.",
+   "start": 45.48,
+   "end": 47.32,
+   "words": [
+    {
+     "w": "Especially",
+     "s": 45.48,
+     "e": 46.06
+    },
+    {
+     "w": "for",
+     "s": 46.11,
+     "e": 46.375
+    },
+    {
+     "w": "a",
+     "s": 46.425,
+     "e": 46.6
+    },
+    {
+     "w": "quick",
+     "s": 46.65,
+     "e": 47.005
+    },
+    {
+     "w": "fix.",
+     "s": 47.055,
+     "e": 47.32
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Got it. Spot it, tool it, stop it.",
+   "start": 47.99,
+   "end": 50.775,
+   "words": [
+    {
+     "w": "Got",
+     "s": 47.99,
+     "e": 48.255
+    },
+    {
+     "w": "it.",
+     "s": 48.305,
+     "e": 48.525
+    },
+    {
+     "w": "Spot",
+     "s": 48.695,
+     "e": 49.005
+    },
+    {
+     "w": "it,",
+     "s": 49.055,
+     "e": 49.275
+    },
+    {
+     "w": "tool",
+     "s": 49.445,
+     "e": 49.755
+    },
+    {
+     "w": "it,",
+     "s": 49.805,
+     "e": 50.025
+    },
+    {
+     "w": "stop",
+     "s": 50.195,
+     "e": 50.505
+    },
+    {
+     "w": "it.",
+     "s": 50.555,
+     "e": 50.775
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Your fingers say thank you.",
+   "start": 51.325,
+   "end": 53.165,
+   "words": [
+    {
+     "w": "Your",
+     "s": 51.325,
+     "e": 51.635
+    },
+    {
+     "w": "fingers",
+     "s": 51.685,
+     "e": 52.13
+    },
+    {
+     "w": "say",
+     "s": 52.18,
+     "e": 52.445
+    },
+    {
+     "w": "thank",
+     "s": 52.495,
+     "e": 52.85
+    },
+    {
+     "w": "you.",
+     "s": 52.9,
+     "e": 53.165
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Think safe. Work smart. Go home with a big smile!",
+   "start": 53.715,
+   "end": 57.37,
+   "words": [
+    {
+     "w": "Think",
+     "s": 53.715,
+     "e": 54.07
+    },
+    {
+     "w": "safe.",
+     "s": 54.12,
+     "e": 54.43
+    },
+    {
+     "w": "Work",
+     "s": 54.6,
+     "e": 54.91
+    },
+    {
+     "w": "smart.",
+     "s": 54.96,
+     "e": 55.315
+    },
+    {
+     "w": "Go",
+     "s": 55.485,
+     "e": 55.705
+    },
+    {
+     "w": "home",
+     "s": 55.755,
+     "e": 56.065
+    },
+    {
+     "w": "with",
+     "s": 56.115,
+     "e": 56.425
+    },
+    {
+     "w": "a",
+     "s": 56.475,
+     "e": 56.65
+    },
+    {
+     "w": "big",
+     "s": 56.7,
+     "e": 56.965
+    },
+    {
+     "w": "smile!",
+     "s": 57.015,
+     "e": 57.37
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "bg": "bg_produksi",
+   "cam": "push-in",
+   "ben": {
+    "pose": "stop",
+    "x": 0.32
+   },
+   "robi": {
+    "pose": "wave",
+    "x": 0.76
+   },
+   "start": 0.0,
+   "end": 4.14
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-robi",
+   "transition": "whip-left",
+   "ben": {
+    "pose": "listen",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "warning",
+    "x": 0.73
+   },
+   "start": 4.14,
+   "end": 7.605
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-ben-push",
+   "transition": "whip-right",
+   "ben": {
+    "pose": "scratch",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "warning",
+    "x": 0.73
+   },
+   "start": 7.605,
+   "end": 10.82
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "drift-left",
+   "transition": "zoom",
+   "ben": {
+    "pose": "listen",
+    "x": 0.28,
+    "scale": 0.9
+   },
+   "robi": {
+    "pose": "present",
+    "x": 0.74,
+    "poses": [
+     [
+      14.305,
+      "point"
+     ]
+    ]
+   },
+   "start": 10.82,
+   "end": 18.24
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-ben",
+   "transition": "whip-left",
+   "ben": {
+    "pose": "worried",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "point",
+    "x": 0.73
+   },
+   "start": 18.24,
+   "end": 21.485
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-robi-push",
+   "transition": "zoom",
+   "ben": {
+    "pose": "worried",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "alarm",
+    "x": 0.73
+   },
+   "shake": [
+    22.76
+   ],
+   "start": 21.485,
+   "end": 25.15
+  },
+  {
+   "bg": "bg_gudang",
+   "cam": "focus-ben",
+   "transition": "wipe",
+   "ben": {
+    "pose": "shrug",
+    "x": 0.32
+   },
+   "robi": {
+    "pose": "idea",
+    "x": 0.74
+   },
+   "start": 25.15,
+   "end": 27.885
+  },
+  {
+   "bg": "bg_gudang",
+   "cam": "rise",
+   "transition": "slide-up",
+   "ben": {
+    "pose": "clipboard",
+    "x": 0.28,
+    "scale": 0.85
+   },
+   "robi": {
+    "pose": "checklist",
+    "x": 0.74,
+    "y": 0.66
+   },
+   "start": 27.885,
+   "end": 36.645
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-robi",
+   "transition": "whip-right",
+   "ben": {
+    "pose": "listen",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "point",
+    "x": 0.73
+   },
+   "start": 36.645,
+   "end": 39.605
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "push-in",
+   "transition": "zoom",
+   "ben": {
+    "pose": "listen",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "scan",
+    "x": 0.73
+   },
+   "start": 39.605,
+   "end": 43.24
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-ben-push",
+   "transition": "whip-left",
+   "ben": {
+    "pose": "idea",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "scan",
+    "x": 0.73
+   },
+   "start": 43.24,
+   "end": 45.36
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-robi-push",
+   "transition": "whip-right",
+   "ben": {
+    "pose": "idea",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "warning",
+    "x": 0.73
+   },
+   "shake": [
+    45.48
+   ],
+   "start": 45.36,
+   "end": 47.87
+  },
+  {
+   "bg": "bg_halaman_sore",
+   "cam": "drift-right",
+   "transition": "wipe",
+   "ben": {
+    "pose": "salute",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "celebrate",
+    "x": 0.74,
+    "y": 0.6,
+    "poses": [
+     [
+      51.325,
+      "thumbs"
+     ]
+    ]
+   },
+   "start": 47.87,
+   "end": 53.595
+  },
+  {
+   "bg": "bg_halaman_sore",
+   "cam": "pull-out",
+   "transition": "zoom",
+   "ben": {
+    "pose": "thumbs",
+    "x": 0.36,
+    "y": 1.05,
+    "scale": 1.25,
+    "blinkAt": [
+     57.77,
+     59.37
+    ]
+   },
+   "robi": {
+    "pose": "celebrate",
+    "x": 0.76,
+    "y": 0.5
+   },
+   "start": 53.595,
+   "end": 60.17
+  }
+ ],
+ "cards": [
+  {
+   "start": 27.905,
+   "end": 36.465,
+   "title": "At a pinch point",
+   "items": [
+    {
+     "text": "Spot it before you reach",
+     "at": 28.44,
+     "mark": "check"
+    },
+    {
+     "text": "Use a tool, not fingers",
+     "at": 31.175,
+     "mark": "check"
+    },
+    {
+     "text": "Moving? Hands off",
+     "at": 34.39,
+     "mark": "check"
+    }
+   ]
+  }
+ ],
+ "stickers": [
+  {
+   "at": 4.62,
+   "end": 7.305,
+   "text": "Cuts",
+   "style": "stamp-good",
+   "x": 0.3,
+   "y": 0.2,
+   "rot": -6
+  },
+  {
+   "at": 6.3,
+   "end": 7.405,
+   "text": "Pinch points",
+   "style": "stamp-bad",
+   "x": 0.6,
+   "y": 0.3,
+   "rot": 5
+  },
+  {
+   "at": 14.305,
+   "end": 18.36,
+   "text": "Rollers",
+   "style": "warn",
+   "x": 0.3,
+   "y": 0.17,
+   "rot": -5
+  },
+  {
+   "at": 14.92,
+   "end": 18.36,
+   "text": "Gears",
+   "style": "warn",
+   "x": 0.7,
+   "y": 0.22,
+   "rot": 4
+  },
+  {
+   "at": 15.445,
+   "end": 18.36,
+   "text": "Closing doors",
+   "style": "warn",
+   "x": 0.36,
+   "y": 0.28,
+   "rot": -3
+  },
+  {
+   "at": 16.69,
+   "end": 18.36,
+   "text": "Loads coming down",
+   "style": "warn",
+   "x": 0.62,
+   "y": 0.34,
+   "rot": 3
+  },
+  {
+   "at": 22.76,
+   "end": 24.9,
+   "text": "NOT ENOUGH",
+   "style": "stamp-bad",
+   "x": 0.5,
+   "y": 0.2,
+   "rot": -7
+  },
+  {
+   "at": 38.19,
+   "end": 39.725,
+   "text": "STOP IT FIRST",
+   "style": "stamp-bad",
+   "x": 0.5,
+   "y": 0.2,
+   "rot": -6
+  },
+  {
+   "at": 40.085,
+   "end": 43.11,
+   "text": "Lock out",
+   "style": "tag",
+   "x": 0.4,
+   "y": 0.2,
+   "rot": -4,
+   "dot": "#E5372F"
+  },
+  {
+   "at": 42.14,
+   "end": 43.11,
+   "text": "Your site's procedure",
+   "style": "tag",
+   "x": 0.56,
+   "y": 0.29,
+   "rot": 3,
+   "dot": "#22B86A"
+  },
+  {
+   "at": 45.48,
+   "end": 47.62,
+   "text": "ALWAYS",
+   "style": "stamp-good",
+   "x": 0.5,
+   "y": 0.2,
+   "rot": -6
+  }
+ ],
+ "recap": {
+  "start": 57.37,
+  "items": [
+   {
+    "text": "Spot it",
+    "at": 57.47
+   },
+   {
+    "text": "Tool it",
+    "at": 57.97
+   },
+   {
+    "text": "Stop it",
+    "at": 58.47
+   }
+  ]
+ }
+}

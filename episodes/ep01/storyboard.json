@@ -1,0 +1,500 @@
+{
+  "_note": "EP01 Pinch Points. Mode 1 (Equipment / SOP). Script needs technical review before publishing: claims are general good practice, not a regulation.",
+  "language": "en",
+  "title": {
+    "text": "Gloves = Safe Hands?",
+    "highlight": [
+      "Safe"
+    ],
+    "until": "L0e+0.2"
+  },
+  "sfx": {
+    "pop": "episodes/demo/sfx/pop.wav",
+    "whoosh": "episodes/demo/sfx/whoosh.wav",
+    "stamp": "episodes/demo/sfx/stamp.wav",
+    "tick": "episodes/demo/sfx/tick.wav",
+    "ding": "episodes/demo/sfx/ding.wav"
+  },
+  "bgm": null,
+  "tail": 2.8,
+  "lines": [
+    {
+      "speaker": "ben",
+      "text": "Robi! Gloves on. My hands are safe now, right?"
+    },
+    {
+      "speaker": "robi",
+      "text": "From cuts, maybe. Not from pinch points.",
+      "pause": 0.45
+    },
+    {
+      "speaker": "ben",
+      "text": "Pinch points? Is that a crab thing?",
+      "pause": 0.5
+    },
+    {
+      "speaker": "robi",
+      "text": "Close! It's where two parts move together."
+    },
+    {
+      "speaker": "robi",
+      "text": "Rollers, gears, closing doors, a load coming down."
+    },
+    {
+      "speaker": "ben",
+      "text": "And my hand gets stuck in the middle."
+    },
+    {
+      "speaker": "robi",
+      "text": "Exactly. And a glove can't stop that force.",
+      "pause": 0.5
+    },
+    {
+      "speaker": "ben",
+      "text": "Okay. So how do I stay out?"
+    },
+    {
+      "speaker": "robi",
+      "text": "One. Spot it before you reach."
+    },
+    {
+      "speaker": "robi",
+      "text": "Two. Use a tool, not your fingers."
+    },
+    {
+      "speaker": "robi",
+      "text": "Three. If it's moving, hands off."
+    },
+    {
+      "speaker": "robi",
+      "text": "Need to reach in? Stop it first."
+    },
+    {
+      "speaker": "robi",
+      "text": "Then lock it out, the way your site says."
+    },
+    {
+      "speaker": "ben",
+      "text": "Even for a quick fix?"
+    },
+    {
+      "speaker": "robi",
+      "text": "Especially for a quick fix.",
+      "pause": 0.5
+    },
+    {
+      "speaker": "ben",
+      "text": "Got it. Spot it, tool it, stop it."
+    },
+    {
+      "speaker": "robi",
+      "text": "Your fingers say thank you."
+    },
+    {
+      "speaker": "ben",
+      "text": "Think safe. Work smart. Go home with a big smile!"
+    }
+  ],
+  "shots": [
+    {
+      "lines": [
+        0
+      ],
+      "bg": "bg_produksi",
+      "cam": "push-in",
+      "ben": {
+        "pose": "stop",
+        "x": 0.32
+      },
+      "robi": {
+        "pose": "wave",
+        "x": 0.76
+      }
+    },
+    {
+      "lines": [
+        1
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-robi",
+      "transition": "whip-left",
+      "ben": {
+        "pose": "listen",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "warning",
+        "x": 0.73
+      }
+    },
+    {
+      "lines": [
+        2
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-ben-push",
+      "transition": "whip-right",
+      "ben": {
+        "pose": "scratch",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "warning",
+        "x": 0.73
+      }
+    },
+    {
+      "lines": [
+        3,
+        4
+      ],
+      "bg": "bg_produksi",
+      "cam": "drift-left",
+      "transition": "zoom",
+      "ben": {
+        "pose": "listen",
+        "x": 0.28,
+        "scale": 0.9
+      },
+      "robi": {
+        "pose": "present",
+        "x": 0.74,
+        "poses": [
+          [
+            "L4",
+            "point"
+          ]
+        ]
+      }
+    },
+    {
+      "lines": [
+        5
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-ben",
+      "transition": "whip-left",
+      "ben": {
+        "pose": "worried",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "point",
+        "x": 0.73
+      }
+    },
+    {
+      "lines": [
+        6
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-robi-push",
+      "transition": "zoom",
+      "ben": {
+        "pose": "worried",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "alarm",
+        "x": 0.73
+      },
+      "shake": [
+        "W6:glove"
+      ]
+    },
+    {
+      "lines": [
+        7
+      ],
+      "bg": "bg_gudang",
+      "cam": "focus-ben",
+      "transition": "wipe",
+      "ben": {
+        "pose": "shrug",
+        "x": 0.32
+      },
+      "robi": {
+        "pose": "idea",
+        "x": 0.74
+      }
+    },
+    {
+      "lines": [
+        8,
+        9,
+        10
+      ],
+      "bg": "bg_gudang",
+      "cam": "rise",
+      "transition": "slide-up",
+      "ben": {
+        "pose": "clipboard",
+        "x": 0.28,
+        "scale": 0.85
+      },
+      "robi": {
+        "pose": "checklist",
+        "x": 0.74,
+        "y": 0.66
+      }
+    },
+    {
+      "lines": [
+        11
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-robi",
+      "transition": "whip-right",
+      "ben": {
+        "pose": "listen",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "point",
+        "x": 0.73
+      }
+    },
+    {
+      "lines": [
+        12
+      ],
+      "bg": "bg_produksi",
+      "cam": "push-in",
+      "transition": "zoom",
+      "ben": {
+        "pose": "listen",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "scan",
+        "x": 0.73
+      }
+    },
+    {
+      "lines": [
+        13
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-ben-push",
+      "transition": "whip-left",
+      "ben": {
+        "pose": "idea",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "scan",
+        "x": 0.73
+      }
+    },
+    {
+      "lines": [
+        14
+      ],
+      "bg": "bg_produksi",
+      "cam": "focus-robi-push",
+      "transition": "whip-right",
+      "ben": {
+        "pose": "idea",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "warning",
+        "x": 0.73
+      },
+      "shake": [
+        "W14:Especially"
+      ]
+    },
+    {
+      "lines": [
+        15,
+        16
+      ],
+      "bg": "bg_halaman_sore",
+      "cam": "drift-right",
+      "transition": "wipe",
+      "ben": {
+        "pose": "salute",
+        "x": 0.3
+      },
+      "robi": {
+        "pose": "celebrate",
+        "x": 0.74,
+        "y": 0.6,
+        "poses": [
+          [
+            "L16",
+            "thumbs"
+          ]
+        ]
+      }
+    },
+    {
+      "lines": [
+        17
+      ],
+      "bg": "bg_halaman_sore",
+      "cam": "pull-out",
+      "transition": "zoom",
+      "ben": {
+        "pose": "thumbs",
+        "x": 0.36,
+        "y": 1.05,
+        "scale": 1.25,
+        "blinkAt": [
+          "L17e+0.4",
+          "L17e+2.0"
+        ]
+      },
+      "robi": {
+        "pose": "celebrate",
+        "x": 0.76,
+        "y": 0.5
+      }
+    }
+  ],
+  "stickers": [
+    {
+      "at": "W1:cuts",
+      "end": "L1e+0.2",
+      "text": "Cuts",
+      "style": "stamp-good",
+      "x": 0.3,
+      "y": 0.2,
+      "rot": -6
+    },
+    {
+      "at": "W1:pinch",
+      "end": "L1e+0.3",
+      "text": "Pinch points",
+      "style": "stamp-bad",
+      "x": 0.6,
+      "y": 0.3,
+      "rot": 5
+    },
+    {
+      "at": "W4:Rollers",
+      "end": "L5",
+      "text": "Rollers",
+      "style": "warn",
+      "x": 0.3,
+      "y": 0.17,
+      "rot": -5
+    },
+    {
+      "at": "W4:gears",
+      "end": "L5",
+      "text": "Gears",
+      "style": "warn",
+      "x": 0.7,
+      "y": 0.22,
+      "rot": 4
+    },
+    {
+      "at": "W4:closing",
+      "end": "L5",
+      "text": "Closing doors",
+      "style": "warn",
+      "x": 0.36,
+      "y": 0.28,
+      "rot": -3
+    },
+    {
+      "at": "W4:load",
+      "end": "L5",
+      "text": "Loads coming down",
+      "style": "warn",
+      "x": 0.62,
+      "y": 0.34,
+      "rot": 3
+    },
+    {
+      "at": "W6:glove",
+      "end": "L6e+0.3",
+      "text": "NOT ENOUGH",
+      "style": "stamp-bad",
+      "x": 0.5,
+      "y": 0.2,
+      "rot": -7
+    },
+    {
+      "at": "W11:Stop",
+      "end": "L12",
+      "text": "STOP IT FIRST",
+      "style": "stamp-bad",
+      "x": 0.5,
+      "y": 0.2,
+      "rot": -6
+    },
+    {
+      "at": "W12:lock",
+      "end": "L12e+0.3",
+      "text": "Lock out",
+      "style": "tag",
+      "x": 0.4,
+      "y": 0.2,
+      "rot": -4,
+      "dot": "#E5372F"
+    },
+    {
+      "at": "W12:site",
+      "end": "L12e+0.3",
+      "text": "Your site's procedure",
+      "style": "tag",
+      "x": 0.56,
+      "y": 0.29,
+      "rot": 3,
+      "dot": "#22B86A"
+    },
+    {
+      "at": "W14:Especially",
+      "end": "L14e+0.3",
+      "text": "ALWAYS",
+      "style": "stamp-good",
+      "x": 0.5,
+      "y": 0.2,
+      "rot": -6
+    }
+  ],
+  "cards": [
+    {
+      "start": "L8-0.1",
+      "end": "L10e+0.25",
+      "title": "At a pinch point",
+      "items": [
+        {
+          "text": "Spot it before you reach",
+          "at": "W8:Spot",
+          "mark": "check"
+        },
+        {
+          "text": "Use a tool, not fingers",
+          "at": "W9:Use",
+          "mark": "check"
+        },
+        {
+          "text": "Moving? Hands off",
+          "at": "W10:If",
+          "mark": "check"
+        }
+      ]
+    }
+  ],
+  "recap": {
+    "start": "L17e",
+    "items": [
+      {
+        "text": "Spot it",
+        "at": "L17e+0.1"
+      },
+      {
+        "text": "Tool it",
+        "at": "L17e+0.6"
+      },
+      {
+        "text": "Stop it",
+        "at": "L17e+1.1"
+      }
+    ]
+  }
+}

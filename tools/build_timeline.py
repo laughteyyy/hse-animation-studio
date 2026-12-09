@@ -4,6 +4,8 @@
     python3 tools/build_timeline.py episodes/ep01            # uses episodes/ep01/storyboard.json
 
 Timing source:
+  * vo.wav + vo_words.json        -> exact word timings from tools/elevenlabs_vo.py,
+                                     mouth open/closed per frame from the VO loudness envelope.
   * episodes/<ep>/vo.wav present  -> Whisper word timestamps aligned to the script,
                                      mouth open/closed per frame from the VO loudness envelope.
   * no VO yet                     -> estimated timing (for previews / animatics only).
@@ -35,7 +37,7 @@ def estimate(lines):
             if re.search(r"[,.!?]$", w):
                 t += 0.12
         out.append({"speaker": l["speaker"], "text": l["text"], "start": ws[0]["s"], "end": ws[-1]["e"], "words": ws})
-        t += GAP
+        t += float(l.get("pause", GAP))
     return out
 
 
@@ -153,7 +155,13 @@ def main():
     ep_dir = Path(sys.argv[1])
     sb = json.loads((ep_dir / "storyboard.json").read_text())
     vo = ep_dir / "vo.wav"
-    lines = align_vo(sb["lines"], vo, sb.get("language", "en")) if vo.exists() else estimate(sb["lines"])
+    words_file = ep_dir / "vo_words.json"          # written by tools/elevenlabs_vo.py: exact timings, no Whisper
+    if vo.exists() and words_file.exists():
+        lines = json.loads(words_file.read_text())
+    elif vo.exists():
+        lines = align_vo(sb["lines"], vo, sb.get("language", "en"))
+    else:
+        lines = estimate(sb["lines"])
     r = resolver(lines)
     total = round(lines[-1]["end"] + sb.get("tail", 1.6), 2)
 

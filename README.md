@@ -15,4 +15,4 @@ Video edukasi K3/HSE 9:16 gaya claymation dengan **Ben** (pekerja penasaran) dan
 
 ## Alur
 1. Storyboard -> 2. Naskah rekaman + daftar aset -> 3. Render.
-Suara karakter selalu dari rekaman sendiri, bukan hasil sintesis.
+Suara karakter: voice ElevenLabs (Voice Design) milik seri ini, ID dan setting dikunci di `assets/voices.json` (lihat SKILL.md bagian 8).
