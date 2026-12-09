@@ -1,0 +1,585 @@
+{
+ "durationSec": 27.49,
+ "vo": null,
+ "bgm": null,
+ "sfx": {
+  "pop": "episodes/demo/sfx/pop.wav",
+  "whoosh": "episodes/demo/sfx/whoosh.wav",
+  "stamp": "episodes/demo/sfx/stamp.wav",
+  "tick": "episodes/demo/sfx/tick.wav",
+  "ding": "episodes/demo/sfx/ding.wav"
+ },
+ "title": {
+  "text": "Helm Baru = Aman?",
+  "highlight": [
+   "Aman?"
+  ],
+  "until": 4.9
+ },
+ "lines": [
+  {
+   "speaker": "ben",
+   "text": "Robi, helm gue kan masih baru.",
+   "start": 0.25,
+   "end": 2.435,
+   "words": [
+    {
+     "w": "Robi,",
+     "s": 0.25,
+     "e": 0.56
+    },
+    {
+     "w": "helm",
+     "s": 0.73,
+     "e": 1.04
+    },
+    {
+     "w": "gue",
+     "s": 1.09,
+     "e": 1.355
+    },
+    {
+     "w": "kan",
+     "s": 1.405,
+     "e": 1.67
+    },
+    {
+     "w": "masih",
+     "s": 1.72,
+     "e": 2.075
+    },
+    {
+     "w": "baru.",
+     "s": 2.125,
+     "e": 2.435
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Baru belum tentu aman, Ben.",
+   "start": 2.985,
+   "end": 4.9,
+   "words": [
+    {
+     "w": "Baru",
+     "s": 2.985,
+     "e": 3.295
+    },
+    {
+     "w": "belum",
+     "s": 3.345,
+     "e": 3.7
+    },
+    {
+     "w": "tentu",
+     "s": 3.75,
+     "e": 4.105
+    },
+    {
+     "w": "aman,",
+     "s": 4.155,
+     "e": 4.465
+    },
+    {
+     "w": "Ben.",
+     "s": 4.635,
+     "e": 4.9
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Lho, emang bisa rusak?",
+   "start": 5.45,
+   "end": 7.005,
+   "words": [
+    {
+     "w": "Lho,",
+     "s": 5.45,
+     "e": 5.715
+    },
+    {
+     "w": "emang",
+     "s": 5.885,
+     "e": 6.24
+    },
+    {
+     "w": "bisa",
+     "s": 6.29,
+     "e": 6.6
+    },
+    {
+     "w": "rusak?",
+     "s": 6.65,
+     "e": 7.005
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Bisa. Kebentur, kepanasan, atau jatuh.",
+   "start": 7.555,
+   "end": 10.115,
+   "words": [
+    {
+     "w": "Bisa.",
+     "s": 7.555,
+     "e": 7.865
+    },
+    {
+     "w": "Kebentur,",
+     "s": 8.035,
+     "e": 8.525
+    },
+    {
+     "w": "kepanasan,",
+     "s": 8.695,
+     "e": 9.23
+    },
+    {
+     "w": "atau",
+     "s": 9.4,
+     "e": 9.71
+    },
+    {
+     "w": "jatuh.",
+     "s": 9.76,
+     "e": 10.115
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Makanya cek dulu sebelum dipakai.",
+   "start": 10.665,
+   "end": 12.775,
+   "words": [
+    {
+     "w": "Makanya",
+     "s": 10.665,
+     "e": 11.11
+    },
+    {
+     "w": "cek",
+     "s": 11.16,
+     "e": 11.425
+    },
+    {
+     "w": "dulu",
+     "s": 11.475,
+     "e": 11.785
+    },
+    {
+     "w": "sebelum",
+     "s": 11.835,
+     "e": 12.28
+    },
+    {
+     "w": "dipakai.",
+     "s": 12.33,
+     "e": 12.775
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Ceknya apa aja?",
+   "start": 13.325,
+   "end": 14.355,
+   "words": [
+    {
+     "w": "Ceknya",
+     "s": 13.325,
+     "e": 13.725
+    },
+    {
+     "w": "apa",
+     "s": 13.775,
+     "e": 14.04
+    },
+    {
+     "w": "aja?",
+     "s": 14.09,
+     "e": 14.355
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Retak, penyok, sama tali dalamnya.",
+   "start": 14.905,
+   "end": 17.21,
+   "words": [
+    {
+     "w": "Retak,",
+     "s": 14.905,
+     "e": 15.26
+    },
+    {
+     "w": "penyok,",
+     "s": 15.43,
+     "e": 15.83
+    },
+    {
+     "w": "sama",
+     "s": 16.0,
+     "e": 16.31
+    },
+    {
+     "w": "tali",
+     "s": 16.36,
+     "e": 16.67
+    },
+    {
+     "w": "dalamnya.",
+     "s": 16.72,
+     "e": 17.21
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Kalau ketemu yang rusak?",
+   "start": 17.76,
+   "end": 19.33,
+   "words": [
+    {
+     "w": "Kalau",
+     "s": 17.76,
+     "e": 18.115
+    },
+    {
+     "w": "ketemu",
+     "s": 18.165,
+     "e": 18.565
+    },
+    {
+     "w": "yang",
+     "s": 18.615,
+     "e": 18.925
+    },
+    {
+     "w": "rusak?",
+     "s": 18.975,
+     "e": 19.33
+    }
+   ]
+  },
+  {
+   "speaker": "robi",
+   "text": "Jangan dipakai. Lapor ke supervisor.",
+   "start": 19.88,
+   "end": 22.2,
+   "words": [
+    {
+     "w": "Jangan",
+     "s": 19.88,
+     "e": 20.28
+    },
+    {
+     "w": "dipakai.",
+     "s": 20.33,
+     "e": 20.775
+    },
+    {
+     "w": "Lapor",
+     "s": 20.945,
+     "e": 21.3
+    },
+    {
+     "w": "ke",
+     "s": 21.35,
+     "e": 21.57
+    },
+    {
+     "w": "supervisor.",
+     "s": 21.62,
+     "e": 22.2
+    }
+   ]
+  },
+  {
+   "speaker": "ben",
+   "text": "Siap! Pulang tetap senyum lebar!",
+   "start": 22.75,
+   "end": 24.89,
+   "words": [
+    {
+     "w": "Siap!",
+     "s": 22.75,
+     "e": 23.06
+    },
+    {
+     "w": "Pulang",
+     "s": 23.23,
+     "e": 23.63
+    },
+    {
+     "w": "tetap",
+     "s": 23.68,
+     "e": 24.035
+    },
+    {
+     "w": "senyum",
+     "s": 24.085,
+     "e": 24.485
+    },
+    {
+     "w": "lebar!",
+     "s": 24.535,
+     "e": 24.89
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "bg": "bg_gudang",
+   "cam": "push-in",
+   "ben": {
+    "pose": "hips",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "wave",
+    "x": 0.73,
+    "poses": [
+     [
+      2.985,
+      "present"
+     ]
+    ]
+   },
+   "start": 0.0,
+   "end": 5.33
+  },
+  {
+   "bg": "bg_gudang",
+   "cam": "focus-ben-push",
+   "transition": "whip-left",
+   "ben": {
+    "pose": "surprised",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "present",
+    "x": 0.73
+   },
+   "start": 5.33,
+   "end": 7.435
+  },
+  {
+   "bg": "bg_gudang",
+   "cam": "focus-robi",
+   "transition": "zoom",
+   "ben": {
+    "pose": "listen",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "warning",
+    "x": 0.73
+   },
+   "start": 7.435,
+   "end": 10.545
+  },
+  {
+   "bg": "bg_gudang",
+   "cam": "drift-right",
+   "transition": "wipe",
+   "ben": {
+    "pose": "listen",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "point",
+    "x": 0.73
+   },
+   "start": 10.545,
+   "end": 13.205
+  },
+  {
+   "bg": "bg_gudang",
+   "cam": "focus-ben",
+   "transition": "whip-right",
+   "ben": {
+    "pose": "think",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "point",
+    "x": 0.73
+   },
+   "start": 13.205,
+   "end": 14.785
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "rise",
+   "transition": "slide-up",
+   "ben": {
+    "pose": "clipboard",
+    "x": 0.28,
+    "scale": 0.85
+   },
+   "robi": {
+    "pose": "scan",
+    "x": 0.74,
+    "y": 0.66
+   },
+   "start": 14.785,
+   "end": 17.64
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-ben-push",
+   "transition": "whip-left",
+   "ben": {
+    "pose": "worried",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "scan",
+    "x": 0.73
+   },
+   "start": 17.64,
+   "end": 19.76
+  },
+  {
+   "bg": "bg_produksi",
+   "cam": "focus-robi-push",
+   "transition": "zoom",
+   "ben": {
+    "pose": "worried",
+    "x": 0.3
+   },
+   "robi": {
+    "pose": "alarm",
+    "x": 0.73,
+    "poses": [
+     [
+      20.945,
+      "checklist"
+     ]
+    ]
+   },
+   "shake": [
+    19.93
+   ],
+   "start": 19.76,
+   "end": 22.63
+  },
+  {
+   "bg": "bg_halaman_sore",
+   "cam": "pull-out",
+   "transition": "wipe",
+   "ben": {
+    "pose": "thumbs",
+    "x": 0.36,
+    "y": 1.05,
+    "scale": 1.25,
+    "blinkAt": [
+     25.24,
+     26.79
+    ]
+   },
+   "robi": {
+    "pose": "celebrate",
+    "x": 0.76,
+    "y": 0.5
+   },
+   "start": 22.63,
+   "end": 27.49
+  }
+ ],
+ "cards": [
+  {
+   "start": 14.805,
+   "end": 17.91,
+   "title": "Cek helm sebelum dipakai",
+   "items": [
+    {
+     "text": "Retak",
+     "at": 14.905,
+     "mark": "check"
+    },
+    {
+     "text": "Penyok",
+     "at": 15.43,
+     "mark": "check"
+    },
+    {
+     "text": "Tali dalam (suspensi)",
+     "at": 16.36,
+     "mark": "check"
+    }
+   ]
+  }
+ ],
+ "stickers": [
+  {
+   "at": 8.035,
+   "end": 10.665,
+   "text": "Kebentur",
+   "style": "warn",
+   "x": 0.3,
+   "y": 0.2,
+   "rot": -6
+  },
+  {
+   "at": 8.695,
+   "end": 10.665,
+   "text": "Kepanasan",
+   "style": "warn",
+   "x": 0.68,
+   "y": 0.27,
+   "rot": 5
+  },
+  {
+   "at": 9.76,
+   "end": 10.665,
+   "text": "Jatuh",
+   "style": "warn",
+   "x": 0.36,
+   "y": 0.34,
+   "rot": -3
+  },
+  {
+   "at": 19.88,
+   "end": 22.4,
+   "text": "JANGAN DIPAKAI",
+   "style": "stamp-bad",
+   "x": 0.5,
+   "y": 0.2,
+   "rot": -7
+  },
+  {
+   "at": 20.945,
+   "end": 22.4,
+   "text": "Lapor supervisor",
+   "style": "tag",
+   "x": 0.5,
+   "y": 0.31,
+   "rot": 3,
+   "dot": "#22B86A"
+  }
+ ],
+ "recap": {
+  "start": 24.89,
+  "items": [
+   {
+    "text": "Cek helm sebelum dipakai",
+    "at": 24.99
+   },
+   {
+    "text": "Rusak? Jangan dipakai",
+    "at": 25.59
+   },
+   {
+    "text": "Lapor supervisor",
+    "at": 26.19
+   }
+  ]
+ }
+}

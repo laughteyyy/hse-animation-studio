@@ -96,7 +96,8 @@ Every mode ends with the mandatory closing: the safe way, a short checklist, a C
 
 Seven parts: (1) Hook, (2) Dialogue Ben asks / R.O.B.I. answers, (3) Discovery, (4) Solution, (5) Light closing humor, (6) CTA, (7) Tagline "Think safe. Work smart. Go home with a big smile."
 
-- Target 45-90 s. Short lines (max about 12 words). One idea per line.
+- Target 45-90 s (up to about 120 s for a deep explainer). Short lines (max about 12 words). One idea per line.
+- Delivery about 2.5 words per second, 0.3-0.6 s between lines, first word within the first 0.3 s. No dead air.
 - Speaker labels on every line (`BEN:`, `ROBI:`). Ben asks, R.O.B.I. explains; do not swap.
 - Closing humor only after the solution is shown, never about injury or the victim, never making an unsafe act look acceptable.
 - Write the English master only if the user wants both languages; otherwise write Indonesian directly.
@@ -107,19 +108,61 @@ Seven parts: (1) Hook, (2) Dialogue Ben asks / R.O.B.I. answers, (3) Discovery, 
 - Allowed on supplied VO: clean, trim, balance, sync, and a robot effect on R.O.B.I.'s recording (approved by the user) as long as the performance is not replaced.
 - Ben: young male voice. R.O.B.I.: young male voice with light futuristic/robot effect, warm and playful, never stiff or babyish.
 - BGM and SFX live in `assets/audio/bgm/` and `assets/audio/sfx/`. The user adds files over time and may add a short `assets/audio/CATALOG.md` listing file, mood, and best use. Read the folder and catalog before choosing; the user's library is not mandatory, so add other sounds only when needed and say so.
-- Mix: BGM ducked about 17 dB under the VO, SFX synced to callouts, loudness -16 LUFS.
+- Mix: BGM is a continuous bed from the first frame to the end card, ducked about 12 dB under the VO (fast attack, slow release; up to 17 dB if the track is busy). SFX on every visual event (section 9b). Final loudness -16 LUFS integrated, true peak below -1 dBTP.
 
 ## 9. Production (Stage 3)
 
-- Render with Remotion or the Python/ffmpeg pipeline; Remotion is preferred when running on the user's laptop. `tools/sprites.py` cuts new pose sheets into sprites.
+- Render with the Remotion project in `studio/` (section 9a). `tools/sprites.py` cuts new pose sheets into sprites.
 - Layout: Ben left, R.O.B.I. right, 9:16, keep a text-safe zone. Ben sprites are about 1090 px tall (full body); R.O.B.I. about 480 px. Scale Ben down or crop at the waist so both fit.
 - Sprites are transparent PNG pairs; composite over backgrounds. Never bake characters into the background.
-- Lip-sync: derive the volume envelope per speaker at 30 fps with hysteresis; closed/open frames switch on it. Use the blink frame for the thumbs-up ending.
-- Timing: force-align the script to the VO (e.g. pocketsphinx alignment) and time scenes, pose changes, callouts and SFX from the result.
-- Camera: use slow zoom, pan, small shake on impact moments. Vary transitions (wipe, push, zoom-through, whip); never reuse one effect all video. Optional Three.js parallax via `@remotion/three` with layered clay backgrounds.
-- Callouts: spring pop-in for key points only (year, number, step, header, check, CTA). Palette navy + orange, readable at phone size. Google Fonts only (suggested: Anton for headlines, Fira Sans Bold for body).
+- Lip-sync: `tools/build_timeline.py` derives the VO loudness envelope at 30 fps with hysteresis and gives each frame to the speaker of the current line; closed/open sprites switch on it. Use the blink frame for the thumbs-up ending.
+- Timing: the same tool aligns the script to the VO with Whisper word timestamps (script spelling is kept), so scenes, pose changes, captions, cards, stickers and SFX are all timed from the real recording.
+- Camera, transitions, captions and overlays follow section 9b. Optional Three.js parallax via `@remotion/three` with layered clay backgrounds.
+- Palette navy + orange, readable at phone size. Fonts (bundled through npm `@fontsource`, no web download at render): **Nunito Black/ExtraBold** for captions, titles, cards and stickers; **Anton** only for big numbers and badges.
 - Text/data scenes: plain background, built entirely in code (charts, notes, bullet reveals).
 - Image-to-video prompts (if used): preserve identity and materials, describe only movement, specify start pose, action, end pose, camera, duration; R.O.B.I. gets subtle hover bob and never legs; avoid finger deformation, face/logo drift, background morphing. Never synthesize audio.
+
+## 9a. Render system (`studio/`)
+
+1. Write `episodes/<ep>/storyboard.json`: `lines` (speaker + text, exactly the recording script), `shots` (which lines each covers, background, camera, transition, Ben/R.O.B.I. pose and position), plus optional `title`, `cards`, `stickers`, `recap`, `sfx`, `bgm`. Copy `episodes/demo/storyboard.json` as the template.
+2. Times are references, never hand-typed seconds: `"L3"` (line start), `"L3e"` (line end), `"W3:helm"` (word in line 3), with offsets like `"L3+0.4"`. Shots start 0.12 s before their first line. Re-timing after a new recording is automatic.
+3. `python3 tools/build_timeline.py episodes/<ep>` writes `timeline.json`. Without `vo.wav` timing is estimated (animatic preview); with `episodes/<ep>/vo.wav` it aligns to the VO and adds mouth data.
+4. Preview: `cd studio && npm i && npm run preview`. Render: `npx remotion render src/index.ts Episode out/<ep>.mp4 --props='{"episode":"<ep>"}'`.
+5. Stills for QC: `npx remotion still src/index.ts Episode out/f.jpg --frame=<n> --props=...`.
+
+## 9b. Editing grammar (from the reference study, pushed further)
+
+Reference: two vertical 3D character explainers (human asks, small mascot explains): 115-138 s, a cut every 2.5-4.5 s, word-by-word captions, UI cards popping into the upper half, stickers and stamps, a recap at the end, a continuous music bed. Our version keeps that grammar and adds smoother motion: every move is eased or sprung, transitions carry motion blur, the background has parallax and depth of field.
+
+**Shots and camera**
+- One shot per line or beat; cut every 2-4 s. Never hold one framing longer than about 5 s.
+- Every shot moves: `push-in`, `pull-out`, `drift-left/right`, `rise`, `focus-ben`, `focus-robi`, `focus-*-push`. No static camera.
+- Rhythm: wide two-shot for setup -> close-ups on the speaker for questions and punchlines -> wide again for explanations with cards.
+- Background moves at 70 % of the camera (parallax); focus shots blur it about 3 px (depth of field).
+- Camera shake only on impact moments (stamps, alarms, hazard reveal).
+
+**Transitions** (`whip-left/right` 0.27 s with blur, `zoom` 0.33 s, `slide-up` 0.33 s, `wipe` 0.4 s, `fade` 0.4 s, `cut`)
+- Never the same transition twice in a row. Whip for quick back-and-forth, zoom into a reveal, slide-up into a card scene, wipe for a change of place.
+
+**Characters**
+- Always alive: Ben breathes (tiny scale and sway), R.O.B.I. hovers (bob plus tilt), slight lift while talking.
+- Each pose change pops in with a short squash-and-settle. Ben and R.O.B.I. get a soft contact shadow / glow pool so they sit in the scene.
+- Never mirror a sprite: it flips the HSE logo. If a character must face the other way, list the pose as REQUIRED.
+- `thumbs` is a waist-up crop: place it with the cut edge below the frame (y about 1.05, scale about 1.25).
+
+**Captions** (always on)
+- 1-3 words per chunk, break after punctuation; the word being spoken is coloured by speaker: **Ben yellow `#FFC531`, R.O.B.I. cyan `#43E4F2`**, others white. The viewer knows who talks without labels.
+- Nunito Black 82 px, dark stroke, dark rounded pill, centred at about 65 % of the height. Spring pop on every new chunk.
+- Safe zones for TikTok/Reels/Shorts: keep text out of the bottom 17 % and the right 13 %.
+
+**Overlays**
+- Hook title: top of frame from 0 s until the end of the first exchange, keyword in yellow, words pop one after another.
+- Info card: cream card with a navy header slides up into the upper half; numbered items appear on the word that says them; check/cross marks pop after. Characters stay visible below.
+- Stickers: `tag` (white pill with a dot), `warn` (yellow with warning sign), `stamp-good` / `stamp-bad` (slam in, with shake), `badge`/`number` (orange circle). Tilt a few degrees; pop on the exact word.
+- Recap: in the closing scene, short summary lines type in at the top left, each ends with a green check.
+
+**Sound design**
+- SFX follow events automatically when the episode `sfx` map names a file: whip/zoom -> `whoosh`, card -> `whoosh`, card item / recap line -> `tick`, check -> `ding`, sticker -> `pop`, stamp -> `stamp`.
 
 ## 10. Sprite processing notes
 
@@ -146,6 +189,7 @@ Classify every asset: PROVIDED (user supplied), REQUIRED (user must supply befor
 - Environment: clay style, no company names, space for staging.
 - Audio: VO intact, robot effect only as approved, BGM ducked, -16 LUFS.
 - Timing: lip-sync on, callouts and SFX aligned, text readable on a phone, duration in range.
+- Edit: cut every 2-4 s, every shot moves, no transition repeated back to back, captions on every line with speaker colours, no text in the platform UI zones, no mirrored sprites.
 - HSE: PPE correct, no unsafe behavior normalized, no invented technical details.
 
 If a critical check fails, explain the mismatch and fix or request a clearer reference. Do not present a failed asset as final.

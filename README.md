@@ -8,6 +8,9 @@ Video edukasi K3/HSE 9:16 gaya claymation dengan **Ben** (pekerja penasaran) dan
 - `assets/backgrounds/` : background clay 1080x1920
 - `assets/audio/bgm/`, `assets/audio/sfx/` : musik dan efek suara (isi sendiri; opsional `CATALOG.md`)
 - `tools/sprites.py` : pemotong sprite (butuh Python, Pillow, numpy, scipy)
+- `tools/build_timeline.py` : storyboard.json + vo.wav -> timeline.json (Whisper alignment + lip-sync)
+- `studio/` : proyek Remotion untuk render (`npm i`, lalu `npm run preview` / render, lihat SKILL.md bagian 9a)
+- `episodes/demo/` : contoh storyboard (style demo, belum direview teknis)
 - `episodes/epXX/` : naskah, VO, dan hasil render per episode (mp4/zip tidak di-commit)
 
 ## Alur

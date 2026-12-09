@@ -1,0 +1,62 @@
+{
+  "_note": "STYLE DEMO - illustrative script, not technically reviewed. Placeholder SFX generated with ffmpeg. No VO yet: timing is estimated.",
+  "title": {"text": "Helm Baru = Aman?", "highlight": ["Aman?"], "until": "L1e"},
+  "sfx": {"pop": "episodes/demo/sfx/pop.wav", "whoosh": "episodes/demo/sfx/whoosh.wav", "stamp": "episodes/demo/sfx/stamp.wav",
+          "tick": "episodes/demo/sfx/tick.wav", "ding": "episodes/demo/sfx/ding.wav"},
+  "bgm": null,
+  "tail": 2.6,
+  "lines": [
+    {"speaker": "ben",  "text": "Robi, helm gue kan masih baru."},
+    {"speaker": "robi", "text": "Baru belum tentu aman, Ben."},
+    {"speaker": "ben",  "text": "Lho, emang bisa rusak?"},
+    {"speaker": "robi", "text": "Bisa. Kebentur, kepanasan, atau jatuh."},
+    {"speaker": "robi", "text": "Makanya cek dulu sebelum dipakai."},
+    {"speaker": "ben",  "text": "Ceknya apa aja?"},
+    {"speaker": "robi", "text": "Retak, penyok, sama tali dalamnya."},
+    {"speaker": "ben",  "text": "Kalau ketemu yang rusak?"},
+    {"speaker": "robi", "text": "Jangan dipakai. Lapor ke supervisor."},
+    {"speaker": "ben",  "text": "Siap! Pulang tetap senyum lebar!"}
+  ],
+  "shots": [
+    {"lines": [0, 1], "bg": "bg_gudang", "cam": "push-in",
+     "ben": {"pose": "hips", "x": 0.3}, "robi": {"pose": "wave", "x": 0.73, "poses": [["L1", "present"]]}},
+    {"lines": [2], "bg": "bg_gudang", "cam": "focus-ben-push", "transition": "whip-left",
+     "ben": {"pose": "surprised", "x": 0.3}, "robi": {"pose": "present", "x": 0.73}},
+    {"lines": [3], "bg": "bg_gudang", "cam": "focus-robi", "transition": "zoom",
+     "ben": {"pose": "listen", "x": 0.3}, "robi": {"pose": "warning", "x": 0.73}},
+    {"lines": [4], "bg": "bg_gudang", "cam": "drift-right", "transition": "wipe",
+     "ben": {"pose": "listen", "x": 0.3}, "robi": {"pose": "point", "x": 0.73}},
+    {"lines": [5], "bg": "bg_gudang", "cam": "focus-ben", "transition": "whip-right",
+     "ben": {"pose": "think", "x": 0.3}, "robi": {"pose": "point", "x": 0.73}},
+    {"lines": [6], "bg": "bg_produksi", "cam": "rise", "transition": "slide-up",
+     "ben": {"pose": "clipboard", "x": 0.28, "scale": 0.85}, "robi": {"pose": "scan", "x": 0.74, "y": 0.66}},
+    {"lines": [7], "bg": "bg_produksi", "cam": "focus-ben-push", "transition": "whip-left",
+     "ben": {"pose": "worried", "x": 0.3}, "robi": {"pose": "scan", "x": 0.73}},
+    {"lines": [8], "bg": "bg_produksi", "cam": "focus-robi-push", "transition": "zoom",
+     "ben": {"pose": "worried", "x": 0.3}, "robi": {"pose": "alarm", "x": 0.73, "poses": [["W8:Lapor", "checklist"]]},
+     "shake": ["W8:Jangan+0.05"]},
+    {"lines": [9], "bg": "bg_halaman_sore", "cam": "pull-out", "transition": "wipe",
+     "ben": {"pose": "thumbs", "x": 0.36, "y": 1.05, "scale": 1.25, "blinkAt": ["L9e+0.35", "L9e+1.9"]},
+     "robi": {"pose": "celebrate", "x": 0.76, "y": 0.5}}
+  ],
+  "stickers": [
+    {"at": "W3:Kebentur", "end": "L4", "text": "Kebentur", "style": "warn", "x": 0.3, "y": 0.2, "rot": -6},
+    {"at": "W3:kepanasan", "end": "L4", "text": "Kepanasan", "style": "warn", "x": 0.68, "y": 0.27, "rot": 5},
+    {"at": "W3:jatuh", "end": "L4", "text": "Jatuh", "style": "warn", "x": 0.36, "y": 0.34, "rot": -3},
+    {"at": "W8:Jangan", "end": "L8e+0.2", "text": "JANGAN DIPAKAI", "style": "stamp-bad", "x": 0.5, "y": 0.2, "rot": -7},
+    {"at": "W8:Lapor", "end": "L8e+0.2", "text": "Lapor supervisor", "style": "tag", "x": 0.5, "y": 0.31, "rot": 3, "dot": "#22B86A"}
+  ],
+  "cards": [
+    {"start": "L6-0.1", "end": "L7+0.15", "title": "Cek helm sebelum dipakai",
+     "items": [
+       {"text": "Retak", "at": "W6:Retak", "mark": "check"},
+       {"text": "Penyok", "at": "W6:penyok", "mark": "check"},
+       {"text": "Tali dalam (suspensi)", "at": "W6:tali", "mark": "check"}
+     ]}
+  ],
+  "recap": {"start": "L9e", "items": [
+    {"text": "Cek helm sebelum dipakai", "at": "L9e+0.1"},
+    {"text": "Rusak? Jangan dipakai", "at": "L9e+0.7"},
+    {"text": "Lapor supervisor", "at": "L9e+1.3"}
+  ]}
+}
