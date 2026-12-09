@@ -1,0 +1,15 @@
+# HSE Animation Studio
+
+Video edukasi K3/HSE 9:16 gaya claymation dengan **Ben** (pekerja penasaran) dan **R.O.B.I.** (robot analis).
+
+## Struktur
+- `.claude/skills/hse-claymation-studio/SKILL.md` : skill utama (dibaca otomatis oleh Claude Code)
+- `assets/character/ben/`, `assets/character/robi/` : sprite PNG transparan (`<pose>_closed.png` / `<pose>_open.png`)
+- `assets/backgrounds/` : background clay 1080x1920
+- `assets/audio/bgm/`, `assets/audio/sfx/` : musik dan efek suara (isi sendiri; opsional `CATALOG.md`)
+- `tools/sprites.py` : pemotong sprite (butuh Python, Pillow, numpy, scipy)
+- `episodes/epXX/` : naskah, VO, dan hasil render per episode (mp4/zip tidak di-commit)
+
+## Alur
+1. Storyboard -> 2. Naskah rekaman + daftar aset -> 3. Render.
+Suara karakter selalu dari rekaman sendiri, bukan hasil sintesis.
