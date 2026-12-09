@@ -33,10 +33,10 @@ export const ClipActor: React.FC<{
         const nextT = track[i + 1]?.t;
         const endT = nextT !== undefined ? nextT + XF : info.loop ? durationInFrames / fps : it.t + info.dur / (it.speed ?? 1);
         const len = Math.max(1, Math.round(endT * fps) - start);
-        // fade in at start (except the first item), fade out under the next item
-        const fin = i === 0 ? 1 : Math.min(1, (t - it.t) / XF);
+        // the incoming clip is fully opaque underneath; the outgoing one fades out on top of it
+        // (two half-transparent bodies would look ghostly)
         const fout = nextT !== undefined ? Math.min(1, Math.max(0, (nextT + XF - t) / XF)) : 1;
-        const op = Math.max(0, Math.min(fin, fout));
+        const op = Math.max(0, fout);
         const clipFrames = Math.round(info.dur * fps);
         const video = (
           <OffthreadVideo src={staticFile(info.file)} transparent muted playbackRate={it.speed ?? 1}
@@ -45,7 +45,7 @@ export const ClipActor: React.FC<{
         return (
           <Sequence key={i} from={start} durationInFrames={len} layout="none">
             <div style={{
-              position: 'absolute', left: x, top: y, width: info.size[0], height: info.size[1], opacity: op,
+              position: 'absolute', left: x, top: y, width: info.size[0], height: info.size[1], opacity: op, zIndex: track.length - i,
               transformOrigin: '0 0',
               transform: `scale(${it.flip ? -s : s}, ${s}) translate(${-info.anchor[0]}px, ${-info.anchor[1]}px)`,
             }}>
