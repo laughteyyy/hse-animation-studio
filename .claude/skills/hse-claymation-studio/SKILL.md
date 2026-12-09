@@ -165,6 +165,13 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 **Sound design**
 - SFX follow events automatically when the episode `sfx` map names a file: whip/zoom -> `whoosh`, card -> `whoosh`, card item / recap line -> `tick`, check -> `ding`, sticker -> `pop`, stamp -> `stamp`.
 
+## 9c. Other tools in the kit (use only where they beat `studio/`)
+
+- **Blender** (`blender -b`): 3D clay props, parallax layers or a set extension rendered to PNG layers, then composited in `studio/`. Characters stay the approved 2D sprites; do not remodel Ben or R.O.B.I. in 3D.
+- **huashu-motion** (skill + `om` CLI): standalone motion-graphics inserts such as a stat count-up, a kinetic title card or a data chart, rendered to MP4/MOV and dropped into an episode as a cutaway. Its `om qa` motion curve is a useful second check on a finished episode.
+- **lemo-opuscar** (plugin `/lemo-opuscar:lemo-opuscar`): a library of code-rendered film styles; borrow a technique for a special episode or a cold open. Films we make with it are ours (commercial use allowed); its docs are CC BY-NC 4.0, so follow and adapt them for our films but do not copy its text into this repository.
+- Voice rule still applies to every tool: their TTS and voice features (`om voice --text`, lemo-opuscar voice packages) are never used for Ben or R.O.B.I.; only the user's own recordings. Use them only for scratch timing if the user asks, and never ship it.
+
 ## 10. Sprite processing notes
 
 - After cutting new sprites, run `python3 tools/clean_sprites.py <stem>` once on the fresh cut (for example `ben_hips`), then check the QC sheet (`--qc out.jpg`: navy background, removed pixels outlined in red). It removes studio white left between fingers, arms and body, legs, around the jet glow and on the rim, and stray label bits; it keeps the hard hat (locked zone), the HSE logo, the reflective tape, R.O.B.I.'s cream shell and black screen, and Ben's eyes and teeth. It also rebuilds Ben's `_open` sprite as the `_closed` sprite plus only the feathered mouth area, so his eyes, glasses, helmet and hands never jump while he talks. Running it twice shrinks the edge another pixel: if a sprite needs a re-run, restore the raw cut from git first.
