@@ -124,14 +124,35 @@ def clayify(objs, tint=None):
             slot.material = cache[key]
         # soften hard CG edges a touch
         if not any(m.type == "BEVEL" for m in o.modifiers):
-            bev = o.modifiers.new("soft", "BEVEL"); bev.width = 0.006; bev.segments = 2; bev.limit_method = "ANGLE"
+            bev = o.modifiers.new("soft", "BEVEL"); bev.width = SPEC.get("bevel", 0.012); bev.segments = 3; bev.limit_method = "ANGLE"
         for p in o.data.polygons:
             p.use_smooth = True
 
 
 # ---------- props ---------------------------------------------------------------------------
+def pallet(prop):
+    """Built-in wooden pallet (1.2 x 0.8 m) made of clay slats."""
+    root = bpy.data.objects.new("pallet_root", None)
+    scene.collection.objects.link(root)
+    wood = (0.62, 0.45, 0.28)
+    parts = []
+    for i in range(5):
+        parts.append(box(f"pal_top{i}", (1.2, 0.13, 0.022), (0, -0.33 + i * 0.165, 0.133), wood, 0.7, 0.2, 25))
+    for j in (-0.5, 0, 0.5):
+        parts.append(box(f"pal_blk{j}", (0.12, 0.8, 0.1), (j * 1.0, 0, 0.07), (0.55, 0.39, 0.24), 0.7, 0.2, 25))
+    for i in range(3):
+        parts.append(box(f"pal_bot{i}", (1.2, 0.1, 0.02), (0, -0.35 + i * 0.35, 0.01), wood, 0.7, 0.2, 25))
+    for o in parts:
+        o.parent = root
+    root.location = prop.get("loc", (0, 0, 0))
+    root.rotation_euler = [math.radians(a) for a in prop.get("rot", (0, 0, 0))]
+    return root
+
+
 def place(prop):
     pid = prop["id"]
+    if pid == "@pallet":
+        return pallet(prop)
     folder = os.path.join(PH, pid)
     gl = next(f for f in os.listdir(folder) if f.endswith(".gltf"))
     before = set(bpy.data.objects)
@@ -181,8 +202,34 @@ if R.get("band"):
 for i, ln in enumerate(R.get("lines", [])):
     box(f"line{i}", (ln["w"], ln["l"], 0.012), (ln["x"], ln["y"], 0.006), (0.95, 0.72, 0.08), 0.5, 0.05, 20).rotation_euler[2] = math.radians(ln.get("rot", 0))
 
+def bbox(root):
+    from mathutils import Vector
+    pts = []
+    for o in root.children_recursive:
+        if o.type == "MESH":
+            pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+    xs, ys, zs = [p.x for p in pts], [p.y for p in pts], [p.z for p in pts]
+    return (min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs))
+
+
+placed = []
 for p in SPEC["props"]:
-    place(p)
+    # "on": index of an earlier prop -> sit on its top; "shelf": [index, 0..1] -> at that height of it
+    if "on" in p or "shelf" in p:
+        bpy.context.view_layer.update()
+        idx = p["on"] if "on" in p else p["shelf"][0]
+        lo, hi = bbox(placed[idx])
+        z = hi[2] if "on" in p else lo[2] + (hi[2] - lo[2]) * p["shelf"][1]
+        loc = list(p.get("loc", (0, 0, 0)))
+        if p.get("rel", True):
+            loc[0] += (lo[0] + hi[0]) / 2; loc[1] += (lo[1] + hi[1]) / 2
+        loc[2] = z + loc[2]
+        p = dict(p, loc=loc)
+    placed.append(place(p))
+bpy.context.view_layer.update()
+for i, r in enumerate(placed):
+    lo, hi = bbox(r)
+    print(f"PROP {i:2d} {SPEC['props'][i]['id']:32s} size {hi[0]-lo[0]:.2f} x {hi[1]-lo[1]:.2f} x {hi[2]-lo[2]:.2f}")
 
 # ---------- light -------------------------------------------------------------------------
 L = SPEC.get("light", {})
