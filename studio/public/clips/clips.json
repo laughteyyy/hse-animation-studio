@@ -241,5 +241,141 @@
    "gesture",
    "casual"
   ]
+ },
+ "ben_talk_hype": {
+  "fig_h": 1074.0,
+  "file": "clips/ben_talk_hype.webm",
+  "poster": "clips/ben_talk_hype.png",
+  "who": "ben",
+  "fps": 24.0,
+  "frames": 135,
+  "dur": 5.625,
+  "size": [
+   780,
+   1108
+  ],
+  "anchor": [
+   396.24799143010176,
+   1094.0
+  ],
+  "loop": true,
+  "tags": [
+   "talk",
+   "excited",
+   "gesture"
+  ]
+ },
+ "ben_listen": {
+  "fig_h": 1074.0,
+  "file": "clips/ben_listen.webm",
+  "poster": "clips/ben_listen.png",
+  "who": "ben",
+  "fps": 24.0,
+  "frames": 135,
+  "dur": 5.625,
+  "size": [
+   546,
+   1104
+  ],
+  "anchor": [
+   277.8981102256239,
+   1090.0
+  ],
+  "loop": true,
+  "tags": [
+   "listen",
+   "nod"
+  ]
+ },
+ "ben_point": {
+  "fig_h": 1074.0,
+  "file": "clips/ben_point.webm",
+  "poster": "clips/ben_point.png",
+  "who": "ben",
+  "fps": 24.0,
+  "frames": 140,
+  "dur": 5.833333333333333,
+  "size": [
+   598,
+   1108
+  ],
+  "anchor": [
+   214.96100316935372,
+   1093.0
+  ],
+  "loop": false,
+  "tags": [
+   "point",
+   "side",
+   "towards robi"
+  ]
+ },
+ "ben_surprised": {
+  "fig_h": 1074.0,
+  "file": "clips/ben_surprised.webm",
+  "poster": "clips/ben_surprised.png",
+  "who": "ben",
+  "fps": 24.0,
+  "frames": 140,
+  "dur": 5.833333333333333,
+  "size": [
+   732,
+   1116
+  ],
+  "anchor": [
+   352.03916328140895,
+   1102.0
+  ],
+  "loop": false,
+  "tags": [
+   "surprised",
+   "shock"
+  ]
+ },
+ "robi_listen": {
+  "fig_h": 269.80483247306574,
+  "file": "clips/robi_listen.webm",
+  "poster": "clips/robi_listen.png",
+  "who": "robi",
+  "fps": 24.0,
+  "frames": 95,
+  "dur": 3.9583333333333335,
+  "size": [
+   634,
+   674
+  ],
+  "anchor": [
+   272.78049095286474,
+   288.80483247306574
+  ],
+  "loop": true,
+  "tags": [
+   "listen",
+   "idle"
+  ]
+ },
+ "robi_explain": {
+  "fig_h": 270.10071771261073,
+  "file": "clips/robi_explain.webm",
+  "poster": "clips/robi_explain.png",
+  "who": "robi",
+  "fps": 24.0,
+  "frames": 140,
+  "dur": 5.833333333333333,
+  "size": [
+   698,
+   698
+  ],
+  "anchor": [
+   366.1034306277554,
+   309.10071771261073
+  ],
+  "loop": false,
+  "tags": [
+   "explain",
+   "point",
+   "towards ben",
+   "talk"
+  ]
  }
 }
