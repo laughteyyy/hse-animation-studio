@@ -2,7 +2,7 @@
 // each item starts at a time, loops if the clip is a loop, and cross-fades from the previous one.
 // The clip's anchor (Ben's feet / R.O.B.I.'s body centre) is pinned to a stage point.
 import React from 'react';
-import {Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Freeze, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useJson} from '../rig/Puppet';
 import {JetFlame} from './JetFlame';
 
@@ -32,7 +32,8 @@ export const ClipActor: React.FC<{
         if (!info) return null;
         const start = Math.round(it.t * fps);
         const nextT = track[i + 1]?.t;
-        const endT = nextT !== undefined ? nextT + XF : info.loop ? durationInFrames / fps : it.t + info.dur / (it.speed ?? 1);
+        // a one-shot clip holds its last picture until the next item (or the end of the film)
+        const endT = nextT !== undefined ? nextT + XF : durationInFrames / fps;
         const len = Math.max(1, Math.round(endT * fps) - start);
         // the incoming clip is fully opaque underneath; the outgoing one fades out on top of it
         // (two half-transparent bodies would look ghostly)
@@ -51,7 +52,9 @@ export const ClipActor: React.FC<{
               transformOrigin: '0 0',
               transform: `scale(${it.flip ? -s : s}, ${s}) translate(${-info.anchor[0]}px, ${-info.anchor[1]}px)`,
             }}>
-              {info.loop ? <Loop durationInFrames={clipFrames}>{video}</Loop> : video}
+              {info.loop ? <Loop durationInFrames={clipFrames}>{video}</Loop> : (
+                <Freeze frame={clipFrames - 2} active={frame - start >= clipFrames - 2}>{video}</Freeze>
+              )}
               {info.jet?.length ? (() => {
                 // which source frame is on screen now -> where the nozzle is
                 const local = (frame - start) / fps * (it.speed ?? 1);
