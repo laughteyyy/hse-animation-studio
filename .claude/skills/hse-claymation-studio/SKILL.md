@@ -167,8 +167,9 @@ Reference: two vertical 3D character explainers (human asks, small mascot explai
 
 ## 10. Sprite processing notes
 
-- After cutting new sprites, run `python3 tools/clean_sprites.py <stem>` once (for example `ben_hips`), then check the QC sheet (`--qc out.jpg`, magenta background). It removes white background trapped between arms/legs and body, cleans the white rim, and rebuilds Ben's `_open` sprite as the `_closed` sprite plus only the feathered mouth area, so his eyes, glasses, helmet and hands never jump while he talks. Run it once per new sprite: running it again shrinks the edge another pixel.
-- If the tool prints `mouth patch SKIPPED`, the open/closed pair differs too little or too much to find the mouth: check that pair by eye.
+- After cutting new sprites, run `python3 tools/clean_sprites.py <stem>` once on the fresh cut (for example `ben_hips`), then check the QC sheet (`--qc out.jpg`: navy background, removed pixels outlined in red). It removes studio white left between fingers, arms and body, legs, around the jet glow and on the rim, and stray label bits; it keeps the hard hat (locked zone), the HSE logo, the reflective tape, R.O.B.I.'s cream shell and black screen, and Ben's eyes and teeth. It also rebuilds Ben's `_open` sprite as the `_closed` sprite plus only the feathered mouth area, so his eyes, glasses, helmet and hands never jump while he talks. Running it twice shrinks the edge another pixel: if a sprite needs a re-run, restore the raw cut from git first.
+- If the tool prints `mouth patch SKIPPED` (currently `ben_sad`), the mouth could not be found automatically: check that pair by eye.
+- Zoom QC: always look at raised hands (between the fingers), the gap between arm and body, between the legs, and the helmet top before accepting a sprite.
 
 - Cut pairs by panel, remove the white background by flood fill from the border, keep inner whites (helmet highlights, reflective stripes), remove floor shadows.
 - Align the open panel to the closed one, keep the closed body and paste only the changed face region so the body never jitters.
